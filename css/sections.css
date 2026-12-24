@@ -1,0 +1,1938 @@
+/* ==========================================================================
+   GIOIA — Page Sections, 3D Spiral Book Hero & Multi-Plane Dioramas
+   Zero hardcoded colors: semantic tokens from css/tokens.css only.
+   Surface rhythm: Kraft+Diorama -> Parchment Spread -> Sage -> Ochre La Sede
+                   -> Kraft Cartoline -> Parchment Recorrido -> Olive Contacto -> Cream Footer
+   ========================================================================== */
+
+/* Shared Section Rhythm */
+.section {
+  padding-block: clamp(var(--space-8), 7vw, var(--space-10));
+}
+
+.section > .container,
+.section > .container--wide,
+.section > .container--narrow {
+  position: relative;
+  z-index: calc(var(--z-decor) + 1);
+}
+
+.section__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 44rem;
+  margin-bottom: var(--space-7);
+}
+
+.section__header h2 {
+  padding-block: 0.06em;
+}
+
+.section__intro {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--ink-secondary);
+  max-width: var(--measure-prose);
+}
+
+/* ==========================================================================
+   1. 3D Spiral Book-Opening Hero & #esencia Two-Page Spread
+   ========================================================================== */
+.book-track {
+  --book-progress: 0;
+  --italia-p: 0;
+  --italia-px: 0;
+  --italia-py: 0;
+  --cover-t: min(1, max(0, calc(var(--book-progress) * 1.32)));
+  --folio-fade: min(1, max(0, calc((var(--book-progress) - 0.42) * 3.125)));
+  --spread-right-in: min(1, max(0, calc((var(--book-progress) - 0.66) * 5)));
+  position: relative;
+  height: 195vh;
+  min-height: 78rem;
+  background-color: var(--surface-paper);
+}
+
+.book-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 42.5rem;
+  perspective: 2200px;
+  overflow: clip;
+  background-color: var(--surface-paper);
+}
+
+/* Closed book overlay sitting on top of the parchment #esencia spread */
+.book-closed {
+  position: absolute;
+  inset: 0;
+  z-index: calc(var(--z-decor) + 5);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.book-track.is-book-open .book-closed {
+  pointer-events: none;
+}
+
+/* Double-loop bronze wire spiral binding anchored at the left spine */
+.book-spiral {
+  position: absolute;
+  top: calc(var(--header-height) + var(--space-1));
+  bottom: var(--space-3);
+  left: 0;
+  z-index: var(--z-spiral);
+  width: 3.75rem;
+  opacity: calc(1 - var(--book-progress) * 0.25);
+  pointer-events: none;
+}
+
+.book-spiral::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.95rem;
+  width: 1rem;
+  background-image:
+    radial-gradient(
+      circle at 50% 50%,
+      var(--accent-spiral-deep) 0 4.5px,
+      var(--border-kraft) 5px 6px,
+      var(--surface-kraft-highlight) 6.2px 7px,
+      transparent 7.5px
+    );
+  background-size: 16px 46px;
+  background-position: center 12px;
+  background-repeat: repeat-y;
+}
+
+.book-spiral::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2.7rem;
+  background-image:
+    radial-gradient(
+      ellipse 34px 3.6px at 6px 31px,
+      var(--accent-spiral-highlight) 0 28%,
+      var(--accent-spiral) 56%,
+      var(--accent-spiral-deep) 88%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 34px 3.6px at 6px 39px,
+      var(--accent-spiral-highlight) 0 28%,
+      var(--accent-spiral) 56%,
+      var(--accent-spiral-deep) 88%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 34px 6px at 6px 42px,
+      var(--border-kraft) 0 60%,
+      transparent 100%
+    );
+  background-size: 44px 46px;
+  background-repeat: repeat-y;
+  background-position: 0 0;
+}
+
+/* Hinged Left Kraft Front Cover */
+.book-cover {
+  grid-column: 1 / 2;
+  position: relative;
+  z-index: 6;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transform: rotateY(calc(var(--cover-t) * -172deg));
+  will-change: transform;
+}
+
+.book-cover__face {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.book-cover__front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--header-height) + var(--space-5)) clamp(var(--space-5), 4.5vw, var(--space-8)) var(--space-7) clamp(4.25rem, 6vw, 5.75rem);
+  background-color: var(--surface-kraft);
+  background-image: var(--bg-kraft-cover);
+  border-inline-end: 1px solid var(--book-cover-edge);
+  box-shadow: var(--shadow-book-cover);
+  overflow: hidden;
+}
+
+/* Subtle fold shading along the cover surface as it swings open */
+.book-cover__front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: calc(var(--z-decor) + 1);
+  pointer-events: none;
+  background-image: linear-gradient(
+    90deg,
+    transparent 65%,
+    var(--book-cover-shade) 100%
+  );
+  opacity: calc(var(--cover-t) * 0.72);
+}
+
+.book-cover__back {
+  transform: rotateY(180deg);
+  background-color: var(--book-cover-back);
+  border-inline-start: 1px solid var(--book-cover-edge);
+  box-shadow: var(--shadow-book-spread);
+  padding: var(--space-6);
+}
+
+.book-cover__inside-rule {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--book-spine-crease);
+}
+
+/* Subtle decorative airmail arc on the kraft cover */
+.hero__airmail {
+  position: absolute;
+  top: calc(var(--header-height) + var(--space-3));
+  right: clamp(1rem, 4vw, 2.75rem);
+  z-index: var(--z-decor);
+  width: clamp(9rem, 16vw, 15rem);
+  height: auto;
+  color: var(--ink-on-kraft-muted);
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.hero__copy {
+  position: relative;
+  z-index: calc(var(--z-decor) + 2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-4);
+  max-width: 34rem;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 3.25vw, 2.85rem);
+  font-weight: var(--weight-regular);
+  font-style: normal;
+  line-height: 1.44;
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink-on-kraft);
+  max-width: 19ch;
+  padding-block: 0.08em;
+  text-wrap: balance;
+}
+
+.hero__subtitle {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--ink-on-kraft-secondary);
+  max-width: 40ch;
+}
+
+.hero__actions {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space-1);
+}
+
+.book-cover__note {
+  margin-top: var(--space-2);
+  font-size: var(--text-heading);
+  line-height: var(--leading-hand);
+  color: var(--ink-on-kraft-muted);
+  transform: rotate(-7deg);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Soft JS entrance for hero items (never hides headline at opacity: 0) */
+html.has-motion [data-hero-item]:not(.is-revealed) {
+  transform: translateY(8px);
+}
+
+html.has-motion [data-hero-item] {
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+/* Right Illustrated First Folio Page */
+.book-folio {
+  grid-column: 2 / 3;
+  position: relative;
+  z-index: 3;
+  overflow: hidden;
+  background-color: var(--surface-sage);
+  opacity: calc(1 - var(--folio-fade));
+  transform: translateX(calc(var(--folio-fade) * 6%)) scale(calc(1 + var(--folio-fade) * 0.03));
+  transform-origin: left center;
+  will-change: transform, opacity;
+}
+
+/* Center spine shadow cast onto the illustrated first folio */
+.book-folio__spine {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 9;
+  width: 2.5rem;
+  pointer-events: none;
+  background-image: linear-gradient(
+    90deg,
+    var(--book-spine-shadow) 0%,
+    var(--book-spine-crease) 28%,
+    transparent 100%
+  );
+}
+
+/* Stacked cream paper page edges down the right folio border */
+.book-folio__edges {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: 9;
+  width: 10px;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--book-page-edge) 0 1px,
+    var(--book-page-edge-line) 1px 2px
+  );
+  border-inline-start: 1px solid var(--book-page-edge-line);
+  box-shadow: var(--shadow-inset-paper);
+}
+
+.book-folio__cancel {
+  position: absolute;
+  bottom: 5.75rem;
+  right: 3rem;
+  z-index: 8;
+  width: 6rem;
+  height: 6rem;
+  color: var(--accent-cancel-ink);
+  opacity: 0.86;
+  transform: rotate(-11deg);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Multi-Plane Paper-Theater Dioramas
+   ========================================================================== */
+.diorama {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--surface-sage);
+}
+
+.diorama__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* stamp-italia diorama stack order & exact #31 alignment coordinates */
+.diorama--italia .diorama__layer--bg {
+  z-index: 1;
+  transform: scale(1.04) translate3d(
+    calc(var(--italia-px) * -4px),
+    calc(var(--italia-py) * -3px + var(--italia-p) * -10px),
+    0
+  );
+}
+
+.diorama--italia .diorama__sky-svg {
+  z-index: 2;
+  transform: scale(1.03) translate3d(
+    calc(var(--italia-px) * -6px),
+    calc(var(--italia-py) * -4px + var(--italia-p) * -6px),
+    0
+  );
+}
+
+.diorama__cloud {
+  color: var(--diorama-cloud-fill);
+  animation: diorama-cloud-drift 22s var(--ease-in-out) infinite alternate;
+}
+
+.diorama__sun-rays {
+  color: var(--diorama-sun-ray);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: diorama-sun-spin 64s linear infinite;
+}
+
+.diorama__sun-core {
+  fill: var(--diorama-sun-fill);
+}
+
+@keyframes diorama-cloud-drift {
+  from {
+    transform: translateX(-14px);
+  }
+  to {
+    transform: translateX(18px);
+  }
+}
+
+@keyframes diorama-sun-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.diorama--italia .diorama__layer--colosseum {
+  z-index: 3;
+  transform: scale(1.04) translate3d(
+    calc(var(--italia-px) * -9px + var(--italia-p) * -16px),
+    calc(var(--italia-py) * -5px + var(--italia-p) * 14px),
+    0
+  );
+}
+
+.diorama--italia .diorama__layer--campanile {
+  z-index: 4;
+  transform: scale(1.04) translate3d(
+    calc(var(--italia-px) * -12px + var(--italia-p) * 18px),
+    calc(var(--italia-py) * -7px + var(--italia-p) * 10px),
+    0
+  );
+}
+
+/* Exact +14.9% vertical offset matching colosseum/campanile scale(1.04) */
+.diorama--italia .diorama__layer--meadow {
+  z-index: 5;
+  transform: scale(1.04) translate3d(
+    calc(var(--italia-px) * -14px),
+    calc(14.9% + var(--italia-py) * -7px + var(--italia-p) * 20px),
+    0
+  );
+}
+
+.diorama--italia .diorama__layer--foreground {
+  z-index: 6;
+  transform: scale(1.06) translate3d(
+    calc(var(--italia-px) * -18px),
+    calc(var(--italia-py) * -9px + var(--italia-p) * 30px),
+    0
+  );
+}
+
+.diorama--italia .diorama__layer--branch-left {
+  z-index: 7;
+  transform-origin: 0% 21%;
+  transform: translate3d(
+    calc(var(--italia-px) * -20px + var(--italia-p) * -18px),
+    calc(var(--italia-py) * -9px + var(--italia-p) * -8px),
+    0
+  ) scale(1.05);
+  animation: diorama-branch-left 7.5s var(--ease-in-out) infinite alternate;
+}
+
+.diorama--italia .diorama__layer--branch-right {
+  z-index: 7;
+  transform-origin: 100% 35%;
+  transform: translate3d(
+    calc(var(--italia-px) * -20px + var(--italia-p) * 18px),
+    calc(var(--italia-py) * -9px + var(--italia-p) * -6px),
+    0
+  ) scale(1.05);
+  animation: diorama-branch-right 8.5s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes diorama-branch-left {
+  from {
+    rotate: -1.1deg;
+  }
+  to {
+    rotate: 1.4deg;
+  }
+}
+
+@keyframes diorama-branch-right {
+  from {
+    rotate: 1.2deg;
+  }
+  to {
+    rotate: -1.3deg;
+  }
+}
+
+/* Open Warm Parchment Two-Page #esencia Spread (underneath closed book) */
+.book-spread {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  padding-top: var(--header-height);
+  padding-bottom: var(--space-5);
+  background-color: var(--surface-paper);
+  border-bottom: 1px solid var(--border-subtle);
+  transform: scale(calc(0.985 + 0.015 * var(--book-progress)));
+}
+
+.book-spread__gutter {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  z-index: var(--z-decor);
+  width: 4.5rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--book-spine-crease) 44%,
+    var(--book-spine-shadow) 50%,
+    var(--book-spine-crease) 56%,
+    transparent 100%
+  );
+  opacity: 0.42;
+}
+
+.book-spread > .container {
+  position: relative;
+  z-index: calc(var(--z-decor) + 1);
+}
+
+.essence__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(var(--space-6), 6vw, var(--space-9));
+}
+
+.essence__page {
+  min-width: 0;
+}
+
+.essence__page--left {
+  display: flex;
+  justify-content: center;
+}
+
+/* Sequence right-page prose cleanly after .book-folio finishes clearing (no ghosting) */
+.essence__page--right {
+  opacity: var(--spread-right-in);
+  transform: translateY(calc((1 - var(--spread-right-in)) * 12px));
+  will-change: opacity, transform;
+}
+
+.essence__photo {
+  position: relative;
+  width: min(100%, 26rem);
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  background-color: var(--surface-paper-bright);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-postcard);
+  transform: rotate(-2deg);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.essence__photo:hover {
+  transform: rotate(-0.8deg);
+}
+
+.essence__photo-sheet {
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.essence__img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.essence__caption {
+  margin-top: var(--space-3);
+  font-size: var(--text-body);
+  line-height: var(--leading-hand);
+  text-align: center;
+  color: var(--ink-hand);
+}
+
+.essence__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.essence__copy h2 {
+  padding-block: 0.06em;
+  margin-bottom: var(--space-1);
+}
+
+.essence__text {
+  color: var(--ink-secondary);
+}
+
+.essence__pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-top: var(--space-3);
+  border-top: 1px solid var(--border-rule);
+}
+
+.essence__pillar {
+  display: grid;
+  grid-template-columns: minmax(9.5rem, 0.38fr) minmax(0, 1fr);
+  gap: var(--space-2) var(--space-5);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.essence__pillar dt {
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-ui);
+  color: var(--accent-olive);
+  padding-top: 0.15em;
+}
+
+.essence__pillar dd {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   2. Elegí cómo querés aprender (Dusty Sage Wash + Course Ledger)
+   ========================================================================== */
+.courses {
+  background-color: var(--surface-sage);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.courses__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.courses__controls .ledger-tabs {
+  flex: 1 1 20rem;
+}
+
+.course-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: var(--space-7);
+  padding: clamp(var(--space-5), 4vw, var(--space-8));
+  background-color: var(--surface-paper-bright);
+  border: 1px solid var(--border-rule);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-soft), var(--shadow-inset-paper);
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.course-spread.is-updating {
+  opacity: 0.35;
+  transform: translateY(6px);
+}
+
+.course-spread__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.course-spread__title {
+  font-size: var(--text-heading);
+  line-height: var(--leading-heading);
+  color: var(--ink-primary);
+  padding-block: 0.06em;
+}
+
+.course-spread__summary {
+  color: var(--ink-secondary);
+}
+
+.course-spread__details {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--border-rule);
+}
+
+.course-spread__row {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 0.34fr) minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.course-spread__row dt {
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  color: var(--accent-olive);
+  line-height: var(--leading-ui);
+  padding-top: 0.15em;
+}
+
+.course-spread__row dd {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--ink-secondary);
+}
+
+.course-spread__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding-inline-start: var(--space-6);
+  border-inline-start: 1px solid var(--border-rule);
+}
+
+.course-spread__aside-title {
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  color: var(--accent-terracotta);
+}
+
+.course-spread__phrases {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.course-spread__phrase {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.course-spread__phrase-it {
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  color: var(--ink-primary);
+}
+
+.course-spread__phrase-es {
+  font-size: var(--text-meta);
+  color: var(--ink-muted);
+}
+
+.course-spread__note {
+  font-size: var(--text-body);
+  color: var(--ink-hand);
+}
+
+.course-spread__cta {
+  margin-top: auto;
+}
+
+/* ==========================================================================
+   3. La sede (Warm Ochre-Cream Spread + 4:3 Balcony Window Diorama)
+   ========================================================================== */
+.sede {
+  --sede-p: 0;
+  --sede-px: 0;
+  --sede-py: 0;
+  background-color: var(--surface-ochre-wash);
+  background-image: linear-gradient(
+    180deg,
+    var(--surface-paper) 0%,
+    var(--surface-ochre-wash) 100%
+  );
+  border-bottom: 1px solid var(--border-kraft-soft);
+}
+
+.sede__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
+  align-items: center;
+  gap: clamp(var(--space-6), 5vw, var(--space-8));
+}
+
+.sede__window {
+  padding: var(--space-3);
+  background-color: var(--surface-paper-bright);
+  border: 1px solid var(--border-kraft);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-postcard), var(--shadow-inset-paper);
+}
+
+.diorama--sede {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  border: 1px solid var(--border-stamp-inner);
+  background-color: var(--surface-sage);
+}
+
+.diorama--sede .diorama__layer--balcony-bg {
+  z-index: 1;
+  transform: scale(1.06) translate3d(
+    calc(var(--sede-px) * -5px),
+    calc(var(--sede-p) * -14px + var(--sede-py) * -4px),
+    0
+  );
+}
+
+.diorama--sede .diorama__balcony-sky {
+  z-index: 2;
+  transform: scale(1.05) translate3d(
+    calc(var(--sede-px) * -8px + var(--sede-p) * 10px),
+    calc(var(--sede-p) * -10px + var(--sede-py) * -4px),
+    0
+  );
+}
+
+.diorama__birds {
+  color: var(--ink-secondary);
+  opacity: 0.45;
+}
+
+.diorama--sede .diorama__layer--balcony-village {
+  z-index: 3;
+  transform: scale(1.06) translate3d(
+    calc(var(--sede-px) * -13px),
+    calc(var(--sede-p) * -22px + var(--sede-py) * -6px),
+    0
+  );
+}
+
+/* Stationary stone arch, railing, ledge, satchel, map & pen */
+.diorama--sede .diorama__layer--balcony-arch {
+  z-index: 5;
+  transform: none;
+}
+
+/* Exact 1:1 sub-pixel overlay aligned to balcony-arch.webp folded map */
+.diorama--sede .diorama__map-overlay {
+  z-index: 6;
+  transform: none;
+}
+
+.diorama__map-mark {
+  color: var(--accent-cancel-ink);
+}
+
+.diorama__map-route {
+  color: var(--diorama-map-route);
+}
+
+.sede__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sede__info h2 {
+  padding-block: 0.06em;
+}
+
+.sede__text,
+.sede__note {
+  color: var(--ink-secondary);
+}
+
+.sede__address {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-inline-start: var(--space-4);
+  padding-block: var(--space-2);
+  border-inline-start: 2px solid var(--accent-terracotta);
+  font-style: normal;
+}
+
+.sede__street {
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  color: var(--ink-primary);
+}
+
+.sede__city {
+  font-size: var(--text-body);
+  color: var(--ink-secondary);
+}
+
+.sede__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  padding-top: var(--space-1);
+}
+
+.sede__copy-link {
+  min-height: 2.75rem;
+  padding-inline: var(--space-1);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  color: var(--link-color);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.sede__copy-link:hover {
+  color: var(--link-hover);
+}
+
+.sede__copy-feedback {
+  min-height: 1.35em;
+  font-size: var(--text-meta);
+  font-weight: var(--weight-medium);
+  color: var(--status-success-ink);
+}
+
+.sede__margin-note {
+  font-size: var(--text-heading);
+  color: var(--ink-hand);
+  transform: rotate(-4deg);
+  transform-origin: left center;
+}
+
+/* ==========================================================================
+   4. Cartoline d'Italia (Kraft Surface + Interactive 3D Flip Postcard)
+   ========================================================================== */
+.postcards {
+  background-color: var(--surface-kraft);
+  background-image: var(--bg-kraft-cover);
+  border-bottom: 1px solid var(--border-kraft);
+}
+
+.postcards .section__header h2 {
+  color: var(--ink-on-kraft);
+}
+
+.postcards .section__intro {
+  color: var(--ink-on-kraft-secondary);
+}
+
+.postcard-tabs {
+  border-bottom-color: var(--border-kraft);
+  margin-bottom: var(--space-6);
+}
+
+.postcard-tabs .ledger-tab {
+  color: var(--ink-on-kraft-secondary);
+}
+
+.postcard-tabs .ledger-tab:hover {
+  color: var(--ink-on-kraft);
+}
+
+.postcard-tabs .ledger-tab.is-active,
+.postcard-tabs .ledger-tab[aria-selected="true"] {
+  color: var(--ink-on-kraft);
+  border-bottom-color: var(--accent-terracotta-deep);
+}
+
+.postcard-stage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 52rem) auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+}
+
+.postcard-stage__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-paper-bright);
+  border: 1px solid var(--border-kraft);
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-soft);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.postcard-stage__nav:hover {
+  background-color: var(--surface-paper-aged);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.postcard-stage__nav svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.postcard {
+  display: block;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  perspective: 1400px;
+  cursor: pointer;
+  border-radius: var(--radius-xs);
+}
+
+.postcard:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 6px;
+}
+
+.postcard__inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition:
+    transform var(--duration-flip) var(--ease-out),
+    opacity var(--duration-base) var(--ease-out);
+}
+
+.postcard.is-switching .postcard__inner {
+  opacity: 0.35;
+}
+
+.postcard.is-flipped .postcard__inner {
+  transform: rotateY(180deg);
+}
+
+.postcard__face {
+  grid-area: 1 / 1;
+  position: relative;
+  display: grid;
+  min-height: 24rem;
+  background-color: var(--surface-paper-bright);
+  border: 1px solid var(--border-kraft);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-postcard), var(--shadow-inset-paper);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.postcard__front {
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  transition: box-shadow var(--duration-base) var(--ease-out);
+}
+
+.postcard:hover .postcard__front {
+  box-shadow: var(--shadow-lifted), var(--shadow-inset-paper);
+}
+
+.postcard.is-flipped .postcard__front {
+  pointer-events: none;
+}
+
+.postcard:not(.is-flipped) .postcard__back {
+  pointer-events: none;
+}
+
+.postcard__media {
+  display: block;
+  background-color: var(--surface-paper-aged);
+  overflow: hidden;
+}
+
+.postcard__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.postcard:hover .postcard__img {
+  transform: scale(1.02);
+}
+
+.postcard__front-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: clamp(var(--space-5), 3.5vw, var(--space-7));
+  background-color: var(--surface-paper);
+  border-inline-start: 1px solid var(--border-subtle);
+}
+
+.postcard[data-postcard-layout="stamp"] .postcard__front {
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  align-items: center;
+  background-color: var(--surface-paper);
+}
+
+.postcard[data-postcard-layout="stamp"] .postcard__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+  background-color: var(--surface-paper-aged);
+  border-inline-end: 1px solid var(--border-subtle);
+}
+
+.postcard[data-postcard-layout="stamp"] .postcard__img {
+  width: min(100%, 14.5rem);
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  padding: var(--space-2);
+  background-color: var(--surface-paper-bright);
+  border: 1px solid var(--border-stamp-inner);
+  box-shadow: var(--shadow-stamp);
+}
+
+.postcard[data-postcard-layout="stamp"] .postcard__front-copy {
+  border-inline-start: 0;
+  background-color: var(--surface-paper);
+}
+
+.postcard__phrase {
+  display: block;
+  font-size: var(--text-heading);
+  line-height: var(--leading-heading);
+  color: var(--ink-primary);
+  padding-block: 0.06em;
+}
+
+.postcard__hint {
+  display: block;
+  font-size: var(--text-body);
+  line-height: var(--leading-hand);
+  color: var(--ink-hand);
+  max-width: 26ch;
+}
+
+.postcard__front-cancel {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  transform: rotate(10deg);
+  opacity: 0.75;
+}
+
+.postcard__back {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  background-color: var(--surface-paper);
+  transform: rotateY(180deg);
+}
+
+.postcard__back-left,
+.postcard__back-right {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: clamp(var(--space-5), 3.5vw, var(--space-7));
+}
+
+.postcard__back-right {
+  border-inline-start: 1px solid var(--border-rule);
+}
+
+.postcard__meaning {
+  display: block;
+  font-size: var(--text-heading);
+  line-height: var(--leading-heading);
+  color: var(--ink-primary);
+  padding-block: 0.06em;
+}
+
+.postcard__context {
+  display: block;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--ink-secondary);
+}
+
+.postcard__example {
+  display: block;
+  font-size: var(--text-body);
+  line-height: var(--leading-hand);
+  color: var(--accent-olive);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--border-strong);
+}
+
+.postcard__back-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-rule);
+}
+
+.postcard__back-label {
+  display: block;
+  font-size: var(--text-meta);
+  font-weight: var(--weight-semibold);
+  color: var(--ink-muted);
+}
+
+.postcard__pronunciation {
+  display: block;
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  color: var(--accent-terracotta);
+}
+
+.postcard__usage {
+  display: block;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--ink-secondary);
+}
+
+.postcard__back-cancel {
+  align-self: flex-end;
+  margin-top: auto;
+  transform: rotate(-10deg);
+  opacity: 0.8;
+}
+
+.postcard-stage__status {
+  margin-top: var(--space-5);
+  margin-inline: auto;
+  text-align: center;
+  font-size: var(--text-meta);
+  font-weight: var(--weight-medium);
+  color: var(--ink-on-kraft-muted);
+}
+
+/* ==========================================================================
+   5. Cómo se aprende en Gioia (Parchment + Scroll-linked Airmail Route)
+   ========================================================================== */
+.journey {
+  background-color: var(--surface-paper);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.journey__route {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.journey__svg {
+  width: 100%;
+  height: auto;
+  max-height: 9.5rem;
+  overflow: visible;
+}
+
+.journey__path-base {
+  color: var(--border-strong);
+}
+
+.journey__path-progress {
+  color: var(--accent-route);
+  stroke-linecap: round;
+}
+
+.journey__pin {
+  color: var(--accent-olive);
+}
+
+.journey__plane {
+  color: var(--accent-terracotta-deep);
+}
+
+.journey__stops {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.journey__stop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.journey__stop-title {
+  font-size: var(--text-heading);
+  line-height: var(--leading-heading);
+  color: var(--ink-primary);
+  padding-block: 0.06em;
+}
+
+.journey__stop-text {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--ink-secondary);
+}
+
+.journey__stop-note {
+  margin-top: auto;
+  font-size: var(--text-body);
+  color: var(--ink-hand);
+}
+
+/* ==========================================================================
+   6. Escribinos tu postal (Olive Wash + Tactile Postcard Form)
+   ========================================================================== */
+.contact {
+  background-color: var(--surface-olive-wash);
+  border-bottom: 1px solid var(--border-olive);
+}
+
+.contact-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(var(--space-6), 5vw, var(--space-8));
+  padding: clamp(var(--space-6), 5vw, var(--space-8));
+  background-color: var(--surface-paper-bright);
+  border: 1px solid var(--border-kraft);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-postcard), var(--shadow-inset-paper);
+  overflow: hidden;
+}
+
+.contact-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--accent-brand-pine) 0 14px,
+    var(--surface-paper-bright) 14px 22px,
+    var(--accent-brand-rosso) 22px 36px,
+    var(--surface-paper-bright) 36px 44px
+  );
+  opacity: 0.82;
+}
+
+.contact-card__stamp-wrap {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-5);
+  z-index: calc(var(--z-decor) + 4);
+  pointer-events: none;
+}
+
+.contact-card__stamp-mark {
+  width: 7.75rem;
+  height: 7.75rem;
+  color: var(--accent-cancel-ink);
+  opacity: 0;
+  transform: scale(1.65) rotate(-20deg);
+  transition:
+    opacity var(--duration-stamp) var(--ease-out),
+    transform var(--duration-stamp) var(--ease-stamp);
+}
+
+.contact-card.is-stamped .contact-card__stamp-mark {
+  opacity: 0.9;
+  transform: scale(1) rotate(-12deg);
+}
+
+.contact-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-inline-end: var(--space-5);
+  border-inline-end: 1px solid var(--border-rule);
+}
+
+.contact-card__logo {
+  width: min(100%, 14rem);
+  height: auto;
+  aspect-ratio: 1228 / 710;
+  object-fit: contain;
+}
+
+.contact-card__copy {
+  color: var(--ink-secondary);
+}
+
+.contact-card__details {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--border-rule);
+}
+
+.contact-card__detail {
+  display: grid;
+  grid-template-columns: 6.75rem minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.contact-card__detail dt {
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  color: var(--accent-olive);
+}
+
+.contact-card__detail dd {
+  font-size: var(--text-body);
+  color: var(--ink-secondary);
+}
+
+.contact-card__note {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  font-size: var(--text-meta);
+  line-height: var(--leading-body);
+  color: var(--ink-muted);
+}
+
+.contact-card__form-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.contact-form__submit {
+  align-self: flex-start;
+  margin-top: var(--space-2);
+}
+
+.contact-confirmation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-2);
+}
+
+.contact-confirmation__title {
+  font-size: var(--text-heading);
+  line-height: var(--leading-heading);
+  color: var(--status-success-ink);
+  padding-inline-end: 6.5rem;
+  padding-block: 0.06em;
+}
+
+.contact-confirmation__summary {
+  color: var(--ink-secondary);
+}
+
+.contact-confirmation__preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  background-color: var(--surface-paper);
+  border: 1px solid var(--border-rule);
+  border-inline-start: 3px solid var(--status-success-border);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--ink-primary);
+}
+
+.contact-confirmation__line {
+  margin: 0;
+  max-width: none;
+}
+
+.contact-confirmation__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.contact-confirmation__feedback {
+  min-height: 1.4em;
+  font-size: var(--text-meta);
+  font-weight: var(--weight-medium);
+  color: var(--status-success-ink);
+}
+
+/* ==========================================================================
+   7. Footer (Warm Cream Parchment so logo.png holds AA+ contrast)
+   ========================================================================== */
+.site-footer {
+  background-color: var(--surface-paper);
+  border-top: 1px solid var(--border-kraft);
+  padding-block: var(--space-7);
+}
+
+.site-footer__inner {
+  position: relative;
+  z-index: calc(var(--z-decor) + 1);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.site-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-xs);
+}
+
+.site-footer__logo {
+  width: 9.75rem;
+  height: auto;
+  aspect-ratio: 1228 / 710;
+  object-fit: contain;
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-5);
+}
+
+.site-footer__link {
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  color: var(--ink-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.site-footer__link:hover {
+  color: var(--accent-terracotta);
+}
+
+.site-footer__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+  text-align: right;
+}
+
+.site-footer__location {
+  font-size: var(--text-meta);
+  font-weight: var(--weight-medium);
+  color: var(--ink-secondary);
+}
+
+.site-footer__copy {
+  font-size: var(--text-meta);
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .book-folio__cancel {
+    width: 5.25rem;
+    height: 5.25rem;
+    bottom: 4.75rem;
+    right: 2.25rem;
+  }
+
+  .sede__grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  }
+
+  .site-footer__inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .site-footer__meta {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 900px) {
+  .essence__grid,
+  .course-spread,
+  .sede__grid,
+  .contact-card {
+    grid-template-columns: 1fr;
+  }
+
+  .course-spread__aside {
+    padding-inline-start: 0;
+    padding-top: var(--space-5);
+    border-inline-start: 0;
+    border-top: 1px solid var(--border-rule);
+  }
+
+  .contact-card__info {
+    padding-inline-end: 0;
+    padding-bottom: var(--space-5);
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--border-rule);
+  }
+
+  .postcard-stage {
+    grid-template-columns: repeat(2, auto);
+    justify-content: center;
+    gap: var(--space-4);
+  }
+
+  .postcard-stage__nav {
+    justify-self: center;
+  }
+
+  .postcard {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+}
+
+/* Mobile: cleanly un-pin the 3D book into stacked editorial spreads */
+@media (max-width: 768px) {
+  .book-track {
+    height: auto;
+    min-height: 0;
+  }
+
+  .book-stage {
+    position: static;
+    height: auto;
+    min-height: 0;
+    perspective: none;
+    overflow: visible;
+  }
+
+  .book-closed {
+    position: static;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .book-spiral,
+  .hero__airmail,
+  .book-cover__back,
+  .book-folio__spine,
+  .book-folio__edges,
+  .book-spread__gutter {
+    display: none;
+  }
+
+  .book-cover {
+    transform: none;
+  }
+
+  .book-cover__front {
+    position: relative;
+    padding: calc(var(--header-height) + var(--space-5)) var(--container-pad) var(--space-7);
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--border-kraft);
+    box-shadow: none;
+  }
+
+  .book-cover__front::before {
+    display: none;
+  }
+
+  .book-cover__note {
+    font-size: var(--text-body);
+  }
+
+  .book-folio {
+    opacity: 1;
+    transform: none;
+  }
+
+  .diorama--italia {
+    aspect-ratio: 3 / 4;
+    height: auto;
+    max-height: 34rem;
+  }
+
+  .book-folio__cancel {
+    width: 4.5rem;
+    height: 4.5rem;
+    bottom: 3.75rem;
+    right: 1.5rem;
+  }
+
+  .book-spread {
+    position: relative;
+    padding-block: var(--space-8);
+    transform: none;
+  }
+
+  .essence__page--right {
+    opacity: 1;
+    transform: none;
+  }
+
+  .essence__pillar {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+
+  .courses__controls {
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .segmented {
+    align-self: flex-start;
+  }
+
+  .courses__controls .ledger-tabs {
+    flex: none;
+  }
+
+  .course-spread__row {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+
+  .sede__window {
+    padding: var(--space-2);
+  }
+
+  .postcard__face,
+  .postcard__front,
+  .postcard__back,
+  .postcard[data-postcard-layout="stamp"] .postcard__front {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .postcard__front,
+  .postcard[data-postcard-layout="stamp"] .postcard__front {
+    grid-template-rows: auto 1fr;
+    align-items: stretch;
+  }
+
+  .postcard__img {
+    aspect-ratio: 4 / 3;
+    height: auto;
+  }
+
+  .postcard__front-copy {
+    border-inline-start: 0;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: calc(var(--space-2) + 3.5rem + var(--space-2));
+    justify-content: flex-start;
+  }
+
+  .postcard[data-postcard-layout="stamp"] .postcard__media {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: var(--space-4);
+  }
+
+  .postcard[data-postcard-layout="stamp"] .postcard__img {
+    width: min(12rem, 60vw);
+  }
+
+  .postcard__back-right {
+    border-inline-start: 0;
+    border-top: 1px solid var(--border-rule);
+  }
+
+  .postcard__front-cancel {
+    width: 3.5rem;
+    height: 3.5rem;
+    top: var(--space-2);
+    right: var(--space-3);
+  }
+
+  .journey__svg {
+    max-height: 4.5rem;
+  }
+
+  .journey__stops {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .contact-card__stamp-wrap {
+    top: var(--space-3);
+    right: var(--space-3);
+  }
+
+  .contact-card__stamp-mark {
+    width: 5.75rem;
+    height: 5.75rem;
+  }
+
+  .contact-card__detail {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+
+  .contact-confirmation__title {
+    padding-inline-end: 0;
+    padding-top: var(--space-4);
+  }
+
+  .contact-form__submit {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .segmented {
+    width: 100%;
+  }
+
+  .segmented__option {
+    flex: 1 1 0;
+    padding-inline: var(--space-3);
+    font-size: var(--text-meta);
+  }
+
+  .sede__actions .btn {
+    width: 100%;
+  }
+
+  .contact-confirmation__actions .btn {
+    width: 100%;
+  }
+}
+
+/* Reduced Motion: un-pin 3D book, disable parallax & SVG keyframes, swap postcard cleanly */
+@media (prefers-reduced-motion: reduce) {
+  .book-track {
+    height: auto;
+    min-height: 0;
+  }
+
+  .book-stage {
+    position: static;
+    height: auto;
+    min-height: 0;
+    perspective: none;
+    overflow: visible;
+  }
+
+  .book-closed {
+    position: relative;
+    min-height: min(100svh, 54rem);
+  }
+
+  .book-cover {
+    transform: none;
+  }
+
+  .book-cover__back,
+  .book-cover__front::before {
+    display: none;
+  }
+
+  .book-folio {
+    opacity: 1;
+    transform: none;
+  }
+
+  .book-spread {
+    position: relative;
+    min-height: min(92svh, 48rem);
+    padding-block: var(--space-8);
+    transform: none;
+  }
+
+  .essence__page--right {
+    opacity: 1;
+    transform: none;
+  }
+
+  .diorama__cloud,
+  .diorama__sun-rays,
+  .diorama--italia .diorama__layer--branch-left,
+  .diorama--italia .diorama__layer--branch-right {
+    animation: none;
+    rotate: 0deg;
+  }
+
+  .diorama--italia .diorama__layer--bg,
+  .diorama--italia .diorama__sky-svg,
+  .diorama--italia .diorama__layer--colosseum,
+  .diorama--italia .diorama__layer--campanile,
+  .diorama--italia .diorama__layer--foreground,
+  .diorama--italia .diorama__layer--branch-left,
+  .diorama--italia .diorama__layer--branch-right,
+  .diorama--sede .diorama__layer--balcony-bg,
+  .diorama--sede .diorama__balcony-sky,
+  .diorama--sede .diorama__layer--balcony-village {
+    transform: none;
+  }
+
+  .diorama--italia .diorama__layer--meadow {
+    transform: translateY(14.9%);
+  }
+
+  html.has-motion [data-hero-item]:not(.is-revealed) {
+    transform: none;
+  }
+
+  .essence__photo:hover,
+  .postcard:hover .postcard__img,
+  .postcard-stage__nav:hover {
+    transform: none;
+  }
+
+  .postcard__inner {
+    transition: none;
+  }
+
+  .postcard.is-flipped .postcard__inner {
+    transform: none;
+  }
+
+  .postcard__back {
+    transform: none;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .postcard.is-flipped .postcard__front {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .postcard.is-flipped .postcard__back {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .contact-card__stamp-mark {
+    transition: none;
+  }
+}

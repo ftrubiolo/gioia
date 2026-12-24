@@ -1,0 +1,364 @@
+/* ==========================================================================
+   GIOIA — Design Tokens (Strict Two-Tier Architecture)
+   Layer 1: Primitives (ONLY place in the codebase where raw colors live)
+   Layer 2: Semantic Tokens (reference Layer 1 via var() exclusively)
+   ========================================================================== */
+
+:root {
+  /* === LAYER 1: PRIMITIVES === */
+
+  /* Material: Warm matte kraft paper cover */
+  --kraft-200: #d6c6b0;
+  --kraft-300: #cab79f;
+  --kraft-400: #c0ac93;
+  --kraft-500: #ae977c;
+  --kraft-600: #998268;
+  --kraft-alpha-45: rgba(192, 172, 147, 0.45);
+  --kraft-alpha-82: rgba(202, 183, 159, 0.82);
+  --kraft-alpha-92: rgba(202, 183, 159, 0.92);
+
+  /* Material: Bronze & espresso wire spiral rings */
+  --bronze-300: #a08161;
+  --bronze-400: #85684b;
+  --bronze-500: #6f553c;
+  --bronze-700: #4a3726;
+  --bronze-alpha-18: rgba(74, 55, 38, 0.18);
+  --bronze-alpha-32: rgba(74, 55, 38, 0.32);
+
+  /* Material: Scalloped postage-stamp cream & aged parchment */
+  --cream-50: #faf5ea;
+  --cream-100: #f2ead9;
+  --cream-200: #e8ddc8;
+  --cream-300: #dcd0b8;
+  --cream-alpha-45: rgba(242, 234, 217, 0.45);
+  --cream-alpha-60: rgba(250, 245, 234, 0.6);
+  --cream-alpha-78: rgba(242, 234, 217, 0.78);
+  --cream-alpha-88: rgba(242, 234, 217, 0.88);
+  --cream-alpha-94: rgba(242, 234, 217, 0.94);
+
+  /* Pigment: Mediterranean olive & cypress greens */
+  --olive-100: #c5cfb9;
+  --olive-200: #9fb094;
+  --olive-400: #6c805d;
+  --olive-600: #4b5f40;
+  --olive-800: #2f4028;
+  --olive-alpha-12: rgba(47, 64, 40, 0.12);
+  --olive-alpha-22: rgba(75, 95, 64, 0.22);
+
+  /* Pigment: Warm terracotta & burnt sienna */
+  --terracotta-100: #e0bfb0;
+  --terracotta-300: #cc9478;
+  --terracotta-500: #ad6a4e;
+  --terracotta-700: #8a4b36;
+  --terracotta-800: #6f3928;
+  --terracotta-alpha-14: rgba(138, 75, 54, 0.14);
+  --terracotta-alpha-26: rgba(138, 75, 54, 0.26);
+
+  /* Pigment: Golden sun ochre */
+  --ochre-100: #f3e6be;
+  --ochre-200: #e7cf91;
+  --ochre-400: #d4b366;
+  --ochre-600: #b8933c;
+  --ochre-alpha-24: rgba(212, 179, 102, 0.24);
+  --ochre-alpha-42: rgba(231, 207, 145, 0.42);
+
+  /* Pigment: Dusty sage sky wash */
+  --sage-100: #dde1d4;
+  --sage-200: #c8cfbe;
+  --sage-300: #b5beaa;
+  --sage-alpha-36: rgba(221, 225, 212, 0.36);
+  --sage-alpha-55: rgba(221, 225, 212, 0.55);
+
+  /* Pigment: Warm espresso inks */
+  --ink-900: #241e19;
+  --ink-800: #3b322b;
+  --ink-600: #5e5146;
+  --ink-alpha-06: rgba(36, 30, 25, 0.06);
+  --ink-alpha-10: rgba(36, 30, 25, 0.1);
+  --ink-alpha-14: rgba(36, 30, 25, 0.14);
+  --ink-alpha-18: rgba(36, 30, 25, 0.18);
+  --ink-alpha-28: rgba(36, 30, 25, 0.28);
+  --ink-alpha-42: rgba(36, 30, 25, 0.42);
+  --ink-alpha-65: rgba(36, 30, 25, 0.65);
+
+  /* Brand-stamp primitives harmonized with logo2.webp */
+  --rosso-300: #d95a54;
+  --rosso-500: #b8262b;
+  --rosso-700: #941c21;
+  --rosso-800: #7c171b;
+  --rosso-alpha-12: rgba(184, 38, 43, 0.12);
+  --rosso-alpha-28: rgba(184, 38, 43, 0.28);
+  --rosso-alpha-72: rgba(148, 28, 33, 0.72);
+  --pine-600: #1f6f3b;
+  --pine-alpha-16: rgba(31, 111, 59, 0.16);
+
+  /* Monochrome fractal paper-grain texture (zero pigment hex inside SVG) */
+  --grain-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.52'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grain-size: 240px 240px;
+  --grain-opacity: 0.14;
+  --grain-opacity-soft: 0.08;
+
+  /* Elevation & material shadows */
+  --shadow-raw-soft: 0 2px 6px rgba(36, 30, 25, 0.08), 0 8px 20px rgba(36, 30, 25, 0.07);
+  --shadow-raw-stamp: 0 2px 4px rgba(36, 30, 25, 0.12), 0 12px 26px rgba(36, 30, 25, 0.14);
+  --shadow-raw-postcard: 0 4px 10px rgba(36, 30, 25, 0.1), 0 18px 36px rgba(36, 30, 25, 0.16);
+  --shadow-raw-lifted: 0 8px 18px rgba(36, 30, 25, 0.14), 0 26px 48px rgba(36, 30, 25, 0.18);
+  --shadow-raw-inset-paper: inset 0 1px 0 rgba(250, 245, 234, 0.65), inset 0 -1px 0 rgba(74, 55, 38, 0.12);
+  --shadow-raw-inset-hole: inset 2px 2px 4px rgba(36, 30, 25, 0.38), inset -1px -1px 1px rgba(250, 245, 234, 0.24);
+  --shadow-raw-spiral: 0 4px 6px rgba(36, 30, 25, 0.28), inset 0 1px 1px rgba(250, 245, 234, 0.45);
+  --shadow-raw-header: 0 1px 0 rgba(74, 55, 38, 0.14), 0 6px 20px rgba(36, 30, 25, 0.06);
+  --shadow-raw-btn: 0 2px 0 rgba(36, 30, 25, 0.24), 0 8px 18px rgba(36, 30, 25, 0.14);
+  --shadow-raw-btn-hover: 0 3px 0 rgba(36, 30, 25, 0.28), 0 12px 24px rgba(36, 30, 25, 0.18);
+  --filter-raw-stamp: drop-shadow(0 2px 3px rgba(36, 30, 25, 0.16)) drop-shadow(0 14px 26px rgba(36, 30, 25, 0.18));
+  --filter-raw-stamp-sm: drop-shadow(0 1px 2px rgba(36, 30, 25, 0.14)) drop-shadow(0 6px 12px rgba(36, 30, 25, 0.12));
+  --shadow-raw-book-spread: 0 10px 24px rgba(36, 30, 25, 0.14), 0 32px 64px rgba(36, 30, 25, 0.18);
+  --shadow-raw-book-cover: 0 14px 32px rgba(36, 30, 25, 0.24), 0 4px 10px rgba(36, 30, 25, 0.16);
+
+  /* Typography stacks (Playwrite IT Trad: normal 100..400 only; Indie Flower: 400 only) */
+  --font-sans-stack: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display-stack: "Playwrite IT Trad", Georgia, "Times New Roman", serif;
+  --font-hand-stack: "Indie Flower", "Comic Sans MS", cursive;
+
+  /* Type scale: exempt hero display + brand mark; strict 3-size scale below hero */
+  --text-display: clamp(2.1rem, 5vw, 3.75rem);
+  --text-brand: 1.65rem;
+  --text-heading: clamp(1.55rem, 2.8vw, 2.2rem);
+  --text-body: 1rem;
+  --text-meta: 0.875rem;
+
+  /* Line heights (generous for Playwrite IT Trad ascenders & descenders) */
+  --leading-display: 1.42;
+  --leading-heading: 1.34;
+  --leading-hand: 1.45;
+  --leading-body: 1.62;
+  --leading-ui: 1.25;
+
+  /* Font weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Tracking */
+  --tracking-tight: -0.015em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-stamp: 0.12em;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3.5rem;
+  --space-9: 5rem;
+  --space-10: 6.5rem;
+  --space-11: 8rem;
+
+  /* Layout measures */
+  --container-narrow: 48rem;
+  --container-max: 72rem;
+  --container-wide: 82rem;
+  --container-pad: clamp(1.25rem, 4vw, 2.5rem);
+  --measure-prose: 62ch;
+  --measure-hero: 48ch;
+  --header-height: 4.5rem;
+
+  /* Radii */
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  /* Motion durations & easings */
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-slow: 360ms;
+  --duration-flip: 580ms;
+  --duration-stamp: 440ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-stamp: cubic-bezier(0.34, 1.38, 0.64, 1);
+
+  /* Stacking layers */
+  --z-base: 1;
+  --z-decor: 2;
+  --z-spiral: 10;
+  --z-sticky: 20;
+  --z-header: 40;
+  --z-drawer: 60;
+  --z-skip: 80;
+}
+
+:root {
+  /* === LAYER 2: SEMANTIC TOKENS (var() references only) === */
+
+  /* Typography roles */
+  --font-body: var(--font-sans-stack);
+  --font-display: var(--font-display-stack);
+  --font-hand: var(--font-hand-stack);
+
+  /* Surfaces */
+  --surface-kraft: var(--kraft-300);
+  --surface-kraft-deep: var(--kraft-400);
+  --surface-kraft-edge: var(--kraft-500);
+  --surface-kraft-highlight: var(--kraft-200);
+  --surface-paper: var(--cream-100);
+  --surface-paper-bright: var(--cream-50);
+  --surface-paper-aged: var(--cream-200);
+  --surface-paper-recess: var(--cream-300);
+  --surface-stamp: var(--cream-100);
+  --surface-sage: var(--sage-100);
+  --surface-sage-deep: var(--sage-200);
+  --surface-olive-wash: var(--olive-100);
+  --surface-olive-solid: var(--olive-800);
+  --surface-olive-mid: var(--olive-600);
+  --surface-terracotta-wash: var(--terracotta-100);
+  --surface-ochre-wash: var(--ochre-100);
+  --surface-header-scrolled: var(--cream-alpha-88);
+  --surface-drawer: var(--cream-100);
+  --surface-tape: var(--ochre-alpha-24);
+  --surface-input: var(--cream-50);
+  --surface-scrim: var(--ink-alpha-42);
+  --surface-stamp-tint: var(--rosso-alpha-12);
+  --surface-success-wash: var(--olive-alpha-12);
+  --surface-error-wash: var(--rosso-alpha-12);
+
+  /* Tactile paper & stamp gradients */
+  --bg-kraft-cover: linear-gradient(
+    165deg,
+    var(--surface-kraft-highlight) 0%,
+    var(--surface-kraft) 48%,
+    var(--surface-kraft-deep) 100%
+  );
+  --stamp-inner-sheen: linear-gradient(
+    155deg,
+    var(--cream-alpha-60) 0%,
+    var(--cream-100) 55%,
+    var(--cream-200) 100%
+  );
+  --spiral-wire-fill: linear-gradient(
+    180deg,
+    var(--bronze-700) 0%,
+    var(--bronze-500) 24%,
+    var(--bronze-300) 48%,
+    var(--bronze-500) 76%,
+    var(--bronze-700) 100%
+  );
+
+  /* Inks (verified AA/AAA pairings noted in contract) */
+  --ink-primary: var(--ink-900);
+  --ink-secondary: var(--ink-800);
+  --ink-muted: var(--ink-600); /* AA on cream/sage/olive-wash; do NOT use for small text on kraft */
+  --ink-on-kraft: var(--ink-900);
+  --ink-on-kraft-secondary: var(--ink-800);
+  --ink-on-kraft-muted: var(--bronze-700);
+  --ink-on-accent: var(--cream-50);
+  --ink-on-olive: var(--cream-50);
+  --ink-hand: var(--ink-800);
+
+  /* Borders & rules */
+  --border-subtle: var(--ink-alpha-14);
+  --border-rule: var(--ink-alpha-18);
+  --border-strong: var(--ink-alpha-28);
+  --border-kraft: var(--bronze-alpha-32);
+  --border-kraft-soft: var(--bronze-alpha-18);
+  --border-stamp-inner: var(--ink-alpha-28);
+  --border-paper-edge: var(--cream-alpha-60);
+  --border-input: var(--ink-alpha-28);
+  --border-input-focus: var(--olive-800);
+  --border-olive: var(--olive-alpha-22);
+  --border-terracotta: var(--terracotta-alpha-26);
+  --border-rosso: var(--rosso-alpha-28);
+
+  /* Accents & postal marks */
+  --accent-olive: var(--olive-800);
+  --accent-olive-soft: var(--olive-600);
+  --accent-olive-leaf: var(--olive-400);
+  --accent-olive-tint: var(--olive-200);
+  --accent-terracotta: var(--terracotta-700);
+  --accent-terracotta-deep: var(--terracotta-800);
+  --accent-terracotta-soft: var(--terracotta-500);
+  --accent-terracotta-tint: var(--terracotta-300);
+  --accent-ochre: var(--ochre-600);
+  --accent-ochre-soft: var(--ochre-400);
+  --accent-ochre-pale: var(--ochre-200);
+  --accent-sage: var(--sage-300);
+  --accent-spiral: var(--bronze-500);
+  --accent-spiral-deep: var(--bronze-700);
+  --accent-spiral-highlight: var(--bronze-300);
+  --accent-route: var(--terracotta-700);
+  --accent-cancel-ink: var(--rosso-700);
+  --accent-cancel-soft: var(--rosso-alpha-72);
+  --accent-brand-rosso: var(--rosso-500);
+  --accent-brand-rosso-soft: var(--rosso-300);
+  --accent-brand-pine: var(--pine-600);
+  --accent-brand-pine-wash: var(--pine-alpha-16);
+
+  /* Interactive actions */
+  --cta-bg: var(--olive-800);
+  --cta-bg-hover: var(--olive-600);
+  --cta-ink: var(--cream-50);
+  --cta-border: var(--olive-800);
+  --cta-secondary-bg: var(--cream-50);
+  --cta-secondary-bg-hover: var(--cream-200);
+  --cta-secondary-ink: var(--ink-900);
+  --cta-secondary-border: var(--ink-alpha-28);
+  --control-track-bg: var(--cream-200);
+  --control-active-bg: var(--olive-800);
+  --control-active-ink: var(--cream-50);
+  --control-hover-bg: var(--ink-alpha-06);
+  --tab-indicator: var(--terracotta-700);
+  --link-color: var(--olive-800);
+  --link-hover: var(--terracotta-800);
+
+  /* Status & feedback */
+  --status-error-ink: var(--rosso-800);
+  --status-error-border: var(--rosso-500);
+  --status-success-ink: var(--olive-800);
+  --status-success-border: var(--pine-600);
+
+  /* Accessibility focus ring */
+  --focus-ring: var(--rosso-700);
+  --focus-ring-offset: var(--cream-50);
+
+  /* Shadow aliases */
+  --shadow-soft: var(--shadow-raw-soft);
+  --shadow-stamp: var(--shadow-raw-stamp);
+  --shadow-postcard: var(--shadow-raw-postcard);
+  --shadow-lifted: var(--shadow-raw-lifted);
+  --shadow-inset-paper: var(--shadow-raw-inset-paper);
+  --shadow-inset-hole: var(--shadow-raw-inset-hole);
+  --shadow-spiral: var(--shadow-raw-spiral);
+  --shadow-header: var(--shadow-raw-header);
+  --shadow-btn: var(--shadow-raw-btn);
+  --shadow-btn-hover: var(--shadow-raw-btn-hover);
+  --filter-stamp-shadow: var(--filter-raw-stamp);
+  --filter-stamp-shadow-sm: var(--filter-raw-stamp-sm);
+
+  /* 3D spiral-book spine & page edges */
+  --book-spine-shadow: var(--ink-alpha-28);
+  --book-spine-crease: var(--bronze-alpha-32);
+  --book-cover-back: var(--kraft-500);
+  --book-cover-shade: var(--ink-alpha-18);
+  --book-cover-edge: var(--kraft-600);
+  --book-page-edge: var(--cream-200);
+  --book-page-edge-line: var(--bronze-alpha-18);
+  --book-fold-scrim: var(--ink-alpha-42);
+  --book-fold-glint: var(--cream-alpha-45);
+  --shadow-book-spread: var(--shadow-raw-book-spread);
+  --shadow-book-cover: var(--shadow-raw-book-cover);
+
+  /* Diorama live SVG accents */
+  --diorama-sun-fill: var(--ochre-200);
+  --diorama-sun-ray: var(--ochre-alpha-42);
+  --diorama-cloud-fill: var(--cream-alpha-88);
+  --diorama-map-route: var(--terracotta-700);
+  --diorama-sky-top-wash: var(--cream-alpha-45);
+  --diorama-sky-mist: var(--sage-alpha-36);
+}
