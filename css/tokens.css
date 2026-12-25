@@ -113,6 +113,8 @@
   --filter-raw-stamp-sm: drop-shadow(0 1px 2px rgba(36, 30, 25, 0.14)) drop-shadow(0 6px 12px rgba(36, 30, 25, 0.12));
   --shadow-raw-book-spread: 0 10px 24px rgba(36, 30, 25, 0.14), 0 32px 64px rgba(36, 30, 25, 0.18);
   --shadow-raw-book-cover: 0 14px 32px rgba(36, 30, 25, 0.24), 0 4px 10px rgba(36, 30, 25, 0.16);
+  --shadow-raw-notebook: 0 2px 4px rgba(36, 30, 25, 0.12), 0 14px 28px rgba(36, 30, 25, 0.16), 0 34px 70px rgba(36, 30, 25, 0.2);
+  --shadow-raw-notebook-edge: 0 1px 0 rgba(74, 55, 38, 0.18), 0 5px 0 -1px #f2ead9, 0 6px 0 -1px rgba(74, 55, 38, 0.18), 0 10px 0 -2px #e8ddc8, 0 11px 0 -2px rgba(74, 55, 38, 0.22);
 
   /* Typography stacks (Playwrite IT Trad: normal 100..400 only; Indie Flower: 400 only) */
   --font-sans-stack: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -341,18 +343,26 @@
   --filter-stamp-shadow: var(--filter-raw-stamp);
   --filter-stamp-shadow-sm: var(--filter-raw-stamp-sm);
 
-  /* 3D spiral-book spine & page edges */
+  /* 3D spiral-notebook desk, cover, inside-cover & page edges */
+  --surface-desk: var(--cream-300);
+  --surface-desk-vignette: var(--kraft-alpha-45);
   --book-spine-shadow: var(--ink-alpha-28);
   --book-spine-crease: var(--bronze-alpha-32);
-  --book-cover-back: var(--kraft-500);
-  --book-cover-shade: var(--ink-alpha-18);
+  --book-cover-back: var(--cream-200);
+  --book-cover-shade: var(--ink-alpha-28);
+  --book-cover-shade-deep: var(--ink-alpha-65);
   --book-cover-edge: var(--kraft-600);
+  --book-cover-rule: var(--bronze-alpha-32);
+  --book-hole-fill: var(--ink-900);
+  --book-hole-rim: var(--cream-alpha-60);
   --book-page-edge: var(--cream-200);
   --book-page-edge-line: var(--bronze-alpha-18);
   --book-fold-scrim: var(--ink-alpha-42);
   --book-fold-glint: var(--cream-alpha-45);
   --shadow-book-spread: var(--shadow-raw-book-spread);
   --shadow-book-cover: var(--shadow-raw-book-cover);
+  --shadow-notebook: var(--shadow-raw-notebook);
+  --shadow-notebook-edge: var(--shadow-raw-notebook-edge);
 
   /* Diorama live SVG accents */
   --diorama-sun-fill: var(--ochre-200);

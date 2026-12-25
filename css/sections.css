@@ -37,125 +37,144 @@
 }
 
 /* ==========================================================================
-   1. 3D Spiral Book-Opening Hero & #esencia Two-Page Spread
+   1. Top-Bound 3D Spiral Notebook Hero & #esencia First Page
    ========================================================================== */
 .book-track {
   --book-progress: 0;
-  --italia-p: 0;
-  --italia-px: 0;
-  --italia-py: 0;
-  --cover-t: min(1, max(0, calc(var(--book-progress) * 1.32)));
-  --folio-fade: min(1, max(0, calc((var(--book-progress) - 0.42) * 3.125)));
-  --spread-right-in: min(1, max(0, calc((var(--book-progress) - 0.66) * 5)));
+  /* Hold flat for first 5% of scroll, complete flip by 90%, settle to 100% */
+  --cover-raw: clamp(0, calc((var(--book-progress) - 0.05) / 0.85), 1);
+  /* Smoothstep ease-in-out: 3t^2 - 2t^3 */
+  --cover-e: calc(var(--cover-raw) * var(--cover-raw) * (3 - 2 * var(--cover-raw)));
+  /* Bell curve peaking at 1 when cover passes vertical (approx. sin(angle)) */
+  --cover-lift: calc(4 * var(--cover-e) * (1 - var(--cover-e)));
+  /* Right-page #esencia copy eases in cleanly once cover clears vertical (no ghosting at 0.45) */
+  --spread-right-in: clamp(0, calc((var(--cover-e) - 0.46) / 0.18), 1);
+  /* Fade inside cover cleanly as it crosses vertical so it never touches the fixed header */
+  --cover-out: clamp(0, calc((var(--cover-e) - 0.455) / 0.045), 1);
   position: relative;
-  height: 195vh;
-  min-height: 78rem;
-  background-color: var(--surface-paper);
+  height: 160vh;
+  min-height: 62rem;
+  background-color: var(--surface-desk);
 }
 
 .book-stage {
   position: sticky;
   top: 0;
   height: 100svh;
-  min-height: 42.5rem;
-  perspective: 2200px;
+  min-height: 40rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    calc(var(--header-height) + var(--space-5))
+    clamp(var(--space-4), 3.4vw, var(--space-7))
+    clamp(var(--space-5), 3.4vh, var(--space-6));
   overflow: clip;
-  background-color: var(--surface-paper);
+  background-color: var(--surface-desk);
+  background-image: radial-gradient(
+    ellipse 85% 75% at 50% 48%,
+    var(--surface-paper-aged) 0%,
+    var(--surface-desk) 68%,
+    var(--surface-desk-vignette) 100%
+  );
+  border-bottom: 1px solid var(--border-kraft-soft);
 }
 
-/* Closed book overlay sitting on top of the parchment #esencia spread */
-.book-closed {
+/* Physical notebook object resting firmly on the desk surface */
+.book-notebook {
+  position: relative;
+  width: min(100%, 78rem);
+  height: min(calc(100svh - var(--header-height) - 3.75rem), 46.25rem);
+  min-height: 31rem;
+  perspective: 3200px;
+  perspective-origin: 50% 42%;
+}
+
+/* Stacked cream paper block + resting shadow beneath the notebook */
+.book-notebook__stack {
   position: absolute;
   inset: 0;
-  z-index: calc(var(--z-decor) + 5);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-}
-
-.book-track.is-book-open .book-closed {
+  z-index: 1;
+  border-radius: var(--radius-xs) var(--radius-xs) var(--radius-md) var(--radius-md);
+  background-color: var(--book-page-edge);
+  box-shadow: var(--shadow-notebook-edge), var(--shadow-notebook);
   pointer-events: none;
 }
 
-/* Double-loop bronze wire spiral binding anchored at the left spine */
+/* Horizontal twin-wire bronze spiral along the top binding edge */
 .book-spiral {
   position: absolute;
-  top: calc(var(--header-height) + var(--space-1));
-  bottom: var(--space-3);
-  left: 0;
+  top: -18px;
+  left: clamp(1.25rem, 2.5vw, 2.25rem);
+  right: clamp(1.25rem, 2.5vw, 2.25rem);
   z-index: var(--z-spiral);
-  width: 3.75rem;
-  opacity: calc(1 - var(--book-progress) * 0.25);
+  height: 52px;
   pointer-events: none;
+  overflow: hidden;
+  filter: drop-shadow(0 2px 2px var(--book-spine-shadow));
 }
 
-.book-spiral::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 1.95rem;
-  width: 1rem;
-  background-image:
-    radial-gradient(
-      circle at 50% 50%,
-      var(--accent-spiral-deep) 0 4.5px,
-      var(--border-kraft) 5px 6px,
-      var(--surface-kraft-highlight) 6.2px 7px,
-      transparent 7.5px
-    );
-  background-size: 16px 46px;
-  background-position: center 12px;
-  background-repeat: repeat-y;
+.book-spiral__svg {
+  display: block;
+  width: 100%;
+  height: 52px;
 }
 
-.book-spiral::after {
-  content: "";
+/* Shared punched binding holes strip aligned with the 56px wire-loop pitch */
+.book-spread__holes,
+.book-cover__holes {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 2.7rem;
+  top: 10px;
+  left: clamp(1.25rem, 2.5vw, 2.25rem);
+  right: clamp(1.25rem, 2.5vw, 2.25rem);
+  z-index: calc(var(--z-decor) + 2);
+  height: 12px;
+  pointer-events: none;
   background-image:
     radial-gradient(
-      ellipse 34px 3.6px at 6px 31px,
-      var(--accent-spiral-highlight) 0 28%,
-      var(--accent-spiral) 56%,
-      var(--accent-spiral-deep) 88%,
-      transparent 100%
+      circle at 22px 6px,
+      var(--book-hole-fill) 0 3.6px,
+      var(--book-hole-rim) 4.1px 4.8px,
+      transparent 5.3px
     ),
     radial-gradient(
-      ellipse 34px 3.6px at 6px 39px,
-      var(--accent-spiral-highlight) 0 28%,
-      var(--accent-spiral) 56%,
-      var(--accent-spiral-deep) 88%,
-      transparent 100%
-    ),
-    radial-gradient(
-      ellipse 34px 6px at 6px 42px,
-      var(--border-kraft) 0 60%,
-      transparent 100%
+      circle at 34px 6px,
+      var(--book-hole-fill) 0 3.6px,
+      var(--book-hole-rim) 4.1px 4.8px,
+      transparent 5.3px
     );
-  background-size: 44px 46px;
-  background-repeat: repeat-y;
+  background-size: 56px 12px;
   background-position: 0 0;
+  background-repeat: repeat-x;
 }
 
-/* Hinged Left Kraft Front Cover */
+.book-cover__holes--back {
+  top: auto;
+  bottom: 10px;
+}
+
+/* Top-hinged kraft front cover: lifts TOWARD the viewer (+rotateX), up and over the spiral */
 .book-cover {
-  grid-column: 1 / 2;
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 6;
   transform-style: preserve-3d;
-  transform-origin: left center;
-  transform: rotateY(calc(var(--cover-t) * -172deg));
+  transform-origin: top center;
+  transform: rotateX(calc(var(--cover-e) * 180deg));
   will-change: transform;
+}
+
+.book-track.is-book-open .book-cover {
+  pointer-events: none;
 }
 
 .book-cover__face {
   position: absolute;
   inset: 0;
+  border-radius: var(--radius-xs) var(--radius-xs) var(--radius-md) var(--radius-md);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
+  overflow: hidden;
 }
 
 .book-cover__front {
@@ -163,55 +182,139 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: calc(var(--header-height) + var(--space-5)) clamp(var(--space-5), 4.5vw, var(--space-8)) var(--space-7) clamp(4.25rem, 6vw, 5.75rem);
+  padding:
+    calc(var(--space-7) + var(--space-3))
+    clamp(var(--space-5), 6vw, var(--space-9))
+    var(--space-7);
   background-color: var(--surface-kraft);
   background-image: var(--bg-kraft-cover);
-  border-inline-end: 1px solid var(--book-cover-edge);
-  box-shadow: var(--shadow-book-cover);
-  overflow: hidden;
+  border: 1px solid var(--book-cover-edge);
+  border-top-width: 1px;
+  box-shadow: var(--shadow-inset-paper);
 }
 
-/* Subtle fold shading along the cover surface as it swings open */
+/* Fine debossed inner border framing the kraft notebook cover */
+.book-cover__frame {
+  position: absolute;
+  inset: clamp(1.5rem, 2.8vw, 2.25rem);
+  top: clamp(2.5rem, 4vw, 3.25rem);
+  z-index: var(--z-decor);
+  border: 1px solid var(--book-cover-rule);
+  border-radius: var(--radius-xs) var(--radius-xs) var(--radius-sm) var(--radius-sm);
+  pointer-events: none;
+}
+
+/* Subtle directional lighting overlay as cover lifts toward overhead light */
 .book-cover__front::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: calc(var(--z-decor) + 1);
+  z-index: calc(var(--z-decor) + 4);
   pointer-events: none;
   background-image: linear-gradient(
-    90deg,
-    transparent 65%,
-    var(--book-cover-shade) 100%
+    180deg,
+    var(--book-cover-shade) 0%,
+    var(--book-spine-crease) 28%,
+    transparent 62%,
+    var(--book-fold-glint) 100%
   );
-  opacity: calc(var(--cover-t) * 0.72);
+  opacity: calc(var(--cover-lift) * 0.42);
 }
 
+/* Printed cream inside cover (rotated on X axis so text stays right-side-up) */
+/* Fade leaf face (not the preserve-3d parent) once cover clears past ~145deg */
 .book-cover__back {
-  transform: rotateY(180deg);
+  transform: rotateX(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(var(--space-5), 4vw, var(--space-7));
   background-color: var(--book-cover-back);
-  border-inline-start: 1px solid var(--book-cover-edge);
-  box-shadow: var(--shadow-book-spread);
-  padding: var(--space-6);
+  background-image: linear-gradient(
+    0deg,
+    var(--surface-paper-recess) 0%,
+    var(--book-cover-back) 30%,
+    var(--surface-paper) 100%
+  );
+  border: 1px solid var(--book-cover-edge);
+  box-shadow: var(--shadow-inset-paper);
+  opacity: calc(1 - var(--cover-out));
+}
+
+.book-cover__back::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: calc(var(--z-decor) + 3);
+  pointer-events: none;
+  background-image: linear-gradient(
+    0deg,
+    var(--book-spine-shadow) 0%,
+    var(--book-cover-shade) 42%,
+    transparent 100%
+  );
+  opacity: calc(var(--cover-lift) * 0.55);
 }
 
 .book-cover__inside-rule {
+  position: absolute;
+  inset: clamp(1.25rem, 2.5vw, 2rem);
+  bottom: clamp(2.4rem, 3.8vw, 3.1rem);
+  border: 1px solid var(--book-cover-rule);
+  border-radius: var(--radius-sm) var(--radius-sm) var(--radius-xs) var(--radius-xs);
+  pointer-events: none;
+}
+
+/* Placed near the bottom (hinge side) so it is prominently visible past 90deg */
+.book-cover__exlibris {
   position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 1px solid var(--book-spine-crease);
+  z-index: calc(var(--z-decor) + 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding-bottom: clamp(3rem, 7vh, 4.75rem);
+  text-align: center;
+  pointer-events: none;
+}
+
+.book-cover__exlibris-label {
+  font-size: var(--text-meta);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-stamp);
+  text-transform: uppercase;
+  color: var(--ink-on-kraft-muted);
+}
+
+.book-cover__exlibris-note {
+  font-size: var(--text-heading);
+  color: var(--ink-secondary);
+  transform: rotate(-1.5deg);
 }
 
 /* Subtle decorative airmail arc on the kraft cover */
 .hero__airmail {
   position: absolute;
-  top: calc(var(--header-height) + var(--space-3));
-  right: clamp(1rem, 4vw, 2.75rem);
+  top: clamp(3.25rem, 5.5vw, 4.75rem);
+  right: clamp(2.5rem, 6vw, 5.25rem);
   z-index: var(--z-decor);
-  width: clamp(9rem, 16vw, 15rem);
+  width: clamp(10rem, 17vw, 16rem);
   height: auto;
   color: var(--ink-on-kraft-muted);
-  opacity: 0.42;
+  opacity: 0.44;
+  pointer-events: none;
+}
+
+.book-cover__cancel {
+  position: absolute;
+  right: clamp(2.5rem, 5.5vw, 5rem);
+  bottom: clamp(2.25rem, 4.5vw, 3.75rem);
+  z-index: calc(var(--z-decor) + 1);
+  width: clamp(5.5rem, 8.5vw, 7.25rem);
+  height: auto;
+  color: var(--accent-cancel-ink);
+  opacity: 0.78;
+  transform: rotate(-11deg);
   pointer-events: none;
 }
 
@@ -223,15 +326,15 @@
   align-items: center;
   text-align: center;
   gap: var(--space-4);
-  max-width: 34rem;
+  max-width: 44rem;
 }
 
 .hero__title {
   font-family: var(--font-display);
-  font-size: clamp(1.95rem, 3.25vw, 2.85rem);
+  font-size: clamp(2.1rem, 4.2vw, 3.55rem);
   font-weight: var(--weight-regular);
   font-style: normal;
-  line-height: 1.44;
+  line-height: 1.42;
   letter-spacing: var(--tracking-tight);
   color: var(--ink-on-kraft);
   max-width: 19ch;
@@ -243,7 +346,7 @@
   font-size: var(--text-body);
   line-height: var(--leading-body);
   color: var(--ink-on-kraft-secondary);
-  max-width: 40ch;
+  max-width: 46ch;
 }
 
 .hero__actions {
@@ -253,7 +356,7 @@
 }
 
 .book-cover__note {
-  margin-top: var(--space-2);
+  margin-top: var(--space-1);
   font-size: var(--text-heading);
   line-height: var(--leading-hand);
   color: var(--ink-on-kraft-muted);
@@ -271,65 +374,8 @@ html.has-motion [data-hero-item] {
   transition: transform var(--duration-slow) var(--ease-out);
 }
 
-/* Right Illustrated First Folio Page */
-.book-folio {
-  grid-column: 2 / 3;
-  position: relative;
-  z-index: 3;
-  overflow: hidden;
-  background-color: var(--surface-sage);
-  opacity: calc(1 - var(--folio-fade));
-  transform: translateX(calc(var(--folio-fade) * 6%)) scale(calc(1 + var(--folio-fade) * 0.03));
-  transform-origin: left center;
-  will-change: transform, opacity;
-}
-
-/* Center spine shadow cast onto the illustrated first folio */
-.book-folio__spine {
-  position: absolute;
-  inset: 0 auto 0 0;
-  z-index: 9;
-  width: 2.5rem;
-  pointer-events: none;
-  background-image: linear-gradient(
-    90deg,
-    var(--book-spine-shadow) 0%,
-    var(--book-spine-crease) 28%,
-    transparent 100%
-  );
-}
-
-/* Stacked cream paper page edges down the right folio border */
-.book-folio__edges {
-  position: absolute;
-  inset: 0 0 0 auto;
-  z-index: 9;
-  width: 10px;
-  pointer-events: none;
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--book-page-edge) 0 1px,
-    var(--book-page-edge-line) 1px 2px
-  );
-  border-inline-start: 1px solid var(--book-page-edge-line);
-  box-shadow: var(--shadow-inset-paper);
-}
-
-.book-folio__cancel {
-  position: absolute;
-  bottom: 5.75rem;
-  right: 3rem;
-  z-index: 8;
-  width: 6rem;
-  height: 6rem;
-  color: var(--accent-cancel-ink);
-  opacity: 0.86;
-  transform: rotate(-11deg);
-  pointer-events: none;
-}
-
 /* ==========================================================================
-   Multi-Plane Paper-Theater Dioramas
+   Multi-Plane Paper-Theater Dioramas (shared base + #sede balcony window)
    ========================================================================== */
 .diorama {
   position: relative;
@@ -350,178 +396,73 @@ html.has-motion [data-hero-item] {
   will-change: transform;
 }
 
-/* stamp-italia diorama stack order & exact #31 alignment coordinates */
-.diorama--italia .diorama__layer--bg {
-  z-index: 1;
-  transform: scale(1.04) translate3d(
-    calc(var(--italia-px) * -4px),
-    calc(var(--italia-py) * -3px + var(--italia-p) * -10px),
-    0
-  );
-}
-
-.diorama--italia .diorama__sky-svg {
-  z-index: 2;
-  transform: scale(1.03) translate3d(
-    calc(var(--italia-px) * -6px),
-    calc(var(--italia-py) * -4px + var(--italia-p) * -6px),
-    0
-  );
-}
-
-.diorama__cloud {
-  color: var(--diorama-cloud-fill);
-  animation: diorama-cloud-drift 22s var(--ease-in-out) infinite alternate;
-}
-
-.diorama__sun-rays {
-  color: var(--diorama-sun-ray);
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: diorama-sun-spin 64s linear infinite;
-}
-
-.diorama__sun-core {
-  fill: var(--diorama-sun-fill);
-}
-
-@keyframes diorama-cloud-drift {
-  from {
-    transform: translateX(-14px);
-  }
-  to {
-    transform: translateX(18px);
-  }
-}
-
-@keyframes diorama-sun-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.diorama--italia .diorama__layer--colosseum {
-  z-index: 3;
-  transform: scale(1.04) translate3d(
-    calc(var(--italia-px) * -9px + var(--italia-p) * -16px),
-    calc(var(--italia-py) * -5px + var(--italia-p) * 14px),
-    0
-  );
-}
-
-.diorama--italia .diorama__layer--campanile {
-  z-index: 4;
-  transform: scale(1.04) translate3d(
-    calc(var(--italia-px) * -12px + var(--italia-p) * 18px),
-    calc(var(--italia-py) * -7px + var(--italia-p) * 10px),
-    0
-  );
-}
-
-/* Exact +14.9% vertical offset matching colosseum/campanile scale(1.04) */
-.diorama--italia .diorama__layer--meadow {
-  z-index: 5;
-  transform: scale(1.04) translate3d(
-    calc(var(--italia-px) * -14px),
-    calc(14.9% + var(--italia-py) * -7px + var(--italia-p) * 20px),
-    0
-  );
-}
-
-.diorama--italia .diorama__layer--foreground {
-  z-index: 6;
-  transform: scale(1.06) translate3d(
-    calc(var(--italia-px) * -18px),
-    calc(var(--italia-py) * -9px + var(--italia-p) * 30px),
-    0
-  );
-}
-
-.diorama--italia .diorama__layer--branch-left {
-  z-index: 7;
-  transform-origin: 0% 21%;
-  transform: translate3d(
-    calc(var(--italia-px) * -20px + var(--italia-p) * -18px),
-    calc(var(--italia-py) * -9px + var(--italia-p) * -8px),
-    0
-  ) scale(1.05);
-  animation: diorama-branch-left 7.5s var(--ease-in-out) infinite alternate;
-}
-
-.diorama--italia .diorama__layer--branch-right {
-  z-index: 7;
-  transform-origin: 100% 35%;
-  transform: translate3d(
-    calc(var(--italia-px) * -20px + var(--italia-p) * 18px),
-    calc(var(--italia-py) * -9px + var(--italia-p) * -6px),
-    0
-  ) scale(1.05);
-  animation: diorama-branch-right 8.5s var(--ease-in-out) infinite alternate;
-}
-
-@keyframes diorama-branch-left {
-  from {
-    rotate: -1.1deg;
-  }
-  to {
-    rotate: 1.4deg;
-  }
-}
-
-@keyframes diorama-branch-right {
-  from {
-    rotate: 1.2deg;
-  }
-  to {
-    rotate: -1.3deg;
-  }
-}
-
-/* Open Warm Parchment Two-Page #esencia Spread (underneath closed book) */
+/* Open Warm Parchment #esencia First Page (revealed directly underneath cover) */
 .book-spread {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   align-items: center;
-  padding-top: var(--header-height);
-  padding-bottom: var(--space-5);
+  padding:
+    clamp(var(--space-6), 4.5vw, var(--space-7))
+    clamp(var(--space-4), 4vw, var(--space-7))
+    clamp(var(--space-5), 3vw, var(--space-6));
   background-color: var(--surface-paper);
-  border-bottom: 1px solid var(--border-subtle);
-  transform: scale(calc(0.985 + 0.015 * var(--book-progress)));
+  border: 1px solid var(--border-kraft);
+  border-radius: var(--radius-xs) var(--radius-xs) var(--radius-md) var(--radius-md);
+  box-shadow: var(--shadow-inset-paper);
+  overflow: hidden;
 }
 
-.book-spread__gutter {
+/* Soft ambient contact shadow along the top punched margin under the rings */
+.book-spread__spiral-shadow {
   position: absolute;
-  inset: 0 auto 0 50%;
+  inset: 0 0 auto 0;
   z-index: var(--z-decor);
-  width: 4.5rem;
-  transform: translateX(-50%);
+  height: 2.5rem;
   pointer-events: none;
   background-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--book-spine-crease) 44%,
-    var(--book-spine-shadow) 50%,
-    var(--book-spine-crease) 56%,
+    180deg,
+    var(--book-spine-shadow) 0%,
+    var(--book-spine-crease) 32%,
     transparent 100%
   );
-  opacity: 0.42;
+  opacity: 0.36;
+}
+
+/* Tight, soft shadow concentrated near the hinge following the lifting cover */
+.book-spread__cast-shadow {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 44%;
+  z-index: calc(var(--z-decor) + 3);
+  pointer-events: none;
+  transform-origin: top center;
+  transform: scaleY(calc(0.22 + (1 - var(--cover-e)) * 0.78));
+  background-image: linear-gradient(
+    180deg,
+    var(--book-spine-shadow) 0%,
+    var(--book-cover-shade) 18%,
+    var(--book-spine-crease) 42%,
+    transparent 100%
+  );
+  opacity: calc((1 - var(--cover-e)) * min(1, var(--cover-e) * 4) * 0.62);
+  will-change: transform, opacity;
 }
 
 .book-spread > .container {
   position: relative;
   z-index: calc(var(--z-decor) + 1);
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
 }
 
 .essence__grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
   align-items: center;
-  gap: clamp(var(--space-6), 6vw, var(--space-9));
+  gap: clamp(var(--space-6), 5vw, var(--space-9));
 }
 
 .essence__page {
@@ -533,10 +474,10 @@ html.has-motion [data-hero-item] {
   justify-content: center;
 }
 
-/* Sequence right-page prose cleanly after .book-folio finishes clearing (no ghosting) */
+/* Ease right-page prose gently in once the cover clears vertical */
 .essence__page--right {
   opacity: var(--spread-right-in);
-  transform: translateY(calc((1 - var(--spread-right-in)) * 12px));
+  transform: translateY(calc((1 - var(--spread-right-in)) * 14px));
   will-change: opacity, transform;
 }
 
@@ -1556,13 +1497,6 @@ html.has-motion [data-hero-item] {
    Responsive Adjustments
    ========================================================================== */
 @media (max-width: 1080px) {
-  .book-folio__cancel {
-    width: 5.25rem;
-    height: 5.25rem;
-    bottom: 4.75rem;
-    right: 2.25rem;
-  }
-
   .sede__grid {
     grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   }
@@ -1617,78 +1551,89 @@ html.has-motion [data-hero-item] {
   }
 }
 
-/* Mobile: cleanly un-pin the 3D book into stacked editorial spreads */
+/* Mobile: cleanly un-pin the 3D spiral notebook into stacked editorial sheets */
 @media (max-width: 768px) {
   .book-track {
     height: auto;
     min-height: 0;
+    background-color: var(--surface-kraft);
   }
 
   .book-stage {
     position: static;
+    display: block;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    overflow: visible;
+    background-image: none;
+    border-bottom: 0;
+  }
+
+  .book-notebook {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
     height: auto;
     min-height: 0;
     perspective: none;
-    overflow: visible;
+    transform: none;
   }
 
-  .book-closed {
-    position: static;
-    display: flex;
-    flex-direction: column;
-  }
-
+  .book-notebook__stack,
   .book-spiral,
+  .book-cover__holes,
   .hero__airmail,
   .book-cover__back,
-  .book-folio__spine,
-  .book-folio__edges,
-  .book-spread__gutter {
+  .book-cover__front::before,
+  .book-spread__holes,
+  .book-spread__spiral-shadow,
+  .book-spread__cast-shadow {
     display: none;
   }
 
+  .book-cover__frame {
+    inset: var(--space-3);
+    top: calc(var(--header-height) + var(--space-2));
+  }
+
+  .book-cover__cancel {
+    right: var(--space-5);
+    bottom: var(--space-5);
+    width: 4.5rem;
+    opacity: 0.52;
+  }
+
   .book-cover {
+    position: relative;
+    order: -1;
     transform: none;
+  }
+
+  .book-cover__face {
+    border-radius: 0;
   }
 
   .book-cover__front {
     position: relative;
-    padding: calc(var(--header-height) + var(--space-5)) var(--container-pad) var(--space-7);
-    border-inline-end: 0;
+    min-height: min(86svh, 38rem);
+    padding: calc(var(--header-height) + var(--space-6)) var(--container-pad) var(--space-7);
+    border: 0;
     border-bottom: 1px solid var(--border-kraft);
     box-shadow: none;
-  }
-
-  .book-cover__front::before {
-    display: none;
   }
 
   .book-cover__note {
     font-size: var(--text-body);
   }
 
-  .book-folio {
-    opacity: 1;
-    transform: none;
-  }
-
-  .diorama--italia {
-    aspect-ratio: 3 / 4;
-    height: auto;
-    max-height: 34rem;
-  }
-
-  .book-folio__cancel {
-    width: 4.5rem;
-    height: 4.5rem;
-    bottom: 3.75rem;
-    right: 1.5rem;
-  }
-
   .book-spread {
     position: relative;
-    padding-block: var(--space-8);
-    transform: none;
+    padding: var(--space-8) var(--container-pad);
+    border: 0;
+    border-bottom: 1px solid var(--border-subtle);
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .essence__page--right {
@@ -1827,7 +1772,7 @@ html.has-motion [data-hero-item] {
   }
 }
 
-/* Reduced Motion: un-pin 3D book, disable parallax & SVG keyframes, swap postcard cleanly */
+/* Reduced Motion: un-pin 3D notebook, disable parallax, swap postcard cleanly */
 @media (prefers-reduced-motion: reduce) {
   .book-track {
     height: auto;
@@ -1836,36 +1781,62 @@ html.has-motion [data-hero-item] {
 
   .book-stage {
     position: static;
+    display: block;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    overflow: visible;
+    background-image: none;
+  }
+
+  .book-notebook {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
     height: auto;
     min-height: 0;
     perspective: none;
-    overflow: visible;
-  }
-
-  .book-closed {
-    position: relative;
-    min-height: min(100svh, 54rem);
-  }
-
-  .book-cover {
     transform: none;
   }
 
+  .book-notebook__stack,
+  .book-spiral,
+  .book-cover__holes,
   .book-cover__back,
-  .book-cover__front::before {
+  .book-cover__front::before,
+  .book-spread__holes,
+  .book-spread__spiral-shadow,
+  .book-spread__cast-shadow {
     display: none;
   }
 
-  .book-folio {
-    opacity: 1;
+  .book-cover {
+    position: relative;
+    order: -1;
     transform: none;
+  }
+
+  .book-cover__face {
+    border-radius: 0;
+  }
+
+  .book-cover__front {
+    position: relative;
+    min-height: min(92svh, 48rem);
+    padding: calc(var(--header-height) + var(--space-6)) var(--container-pad) var(--space-7);
+    border: 0;
+    border-bottom: 1px solid var(--border-kraft);
+    box-shadow: none;
   }
 
   .book-spread {
     position: relative;
-    min-height: min(92svh, 48rem);
-    padding-block: var(--space-8);
-    transform: none;
+    min-height: min(88svh, 46rem);
+    padding: var(--space-8) var(--container-pad);
+    border: 0;
+    border-bottom: 1px solid var(--border-subtle);
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .essence__page--right {
@@ -1873,29 +1844,10 @@ html.has-motion [data-hero-item] {
     transform: none;
   }
 
-  .diorama__cloud,
-  .diorama__sun-rays,
-  .diorama--italia .diorama__layer--branch-left,
-  .diorama--italia .diorama__layer--branch-right {
-    animation: none;
-    rotate: 0deg;
-  }
-
-  .diorama--italia .diorama__layer--bg,
-  .diorama--italia .diorama__sky-svg,
-  .diorama--italia .diorama__layer--colosseum,
-  .diorama--italia .diorama__layer--campanile,
-  .diorama--italia .diorama__layer--foreground,
-  .diorama--italia .diorama__layer--branch-left,
-  .diorama--italia .diorama__layer--branch-right,
   .diorama--sede .diorama__layer--balcony-bg,
   .diorama--sede .diorama__balcony-sky,
   .diorama--sede .diorama__layer--balcony-village {
     transform: none;
-  }
-
-  .diorama--italia .diorama__layer--meadow {
-    transform: translateY(14.9%);
   }
 
   html.has-motion [data-hero-item]:not(.is-revealed) {

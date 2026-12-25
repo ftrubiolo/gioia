@@ -6,7 +6,7 @@
 const REDUCED_MOTION_MEDIA = '(prefers-reduced-motion: reduce)';
 const FINE_POINTER_MEDIA = '(hover: hover) and (pointer: fine)';
 const DESKTOP_MEDIA = '(min-width: 769px)';
-const ESENCIA_OPEN_PROGRESS = 0.88;
+const ESENCIA_OPEN_PROGRESS = 0.85;
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
@@ -228,12 +228,10 @@ function initScrollReveals(revealEls, isReduced) {
 function initHeroEntrance(isReduced) {
   const track = document.querySelector('[data-book-track]');
   const heroItems = Array.from(document.querySelectorAll('[data-hero-item]'));
-  const italiaDiorama = document.querySelector('[data-diorama="italia"]');
 
   if (isReduced) {
     if (track) track.classList.add('is-revealed');
     revealAllElements(heroItems);
-    if (italiaDiorama) italiaDiorama.classList.add('is-revealed');
     return;
   }
 
@@ -244,37 +242,25 @@ function initHeroEntrance(isReduced) {
         item.classList.add('is-revealed');
       }, index * 85);
     });
-    if (italiaDiorama) {
-      window.setTimeout(() => {
-        italiaDiorama.classList.add('is-revealed');
-      }, 150);
-    }
   });
 }
 
 /* --------------------------------------------------------------------------
-   4. 3D Spiral Book-Opening Choreography & Italia Diorama Parallax
+   4. Top-Bound 3D Spiral Notebook Opening Choreography
    -------------------------------------------------------------------------- */
 function initBookOpening(reducedMotionQuery, desktopQuery) {
   const track = document.querySelector('[data-book-track]');
-  const stage = document.querySelector('[data-book-stage]');
-  const italiaDiorama = document.querySelector('[data-diorama="italia"]');
   const spread = document.querySelector('[data-book-spread]');
   if (!track) return () => {};
 
   const isPinnedMode = () => desktopQuery.matches && !reducedMotionQuery.matches;
 
-  const writeProgress = (bookProgress, italiaProgress) => {
+  const writeProgress = (bookProgress) => {
     const bp = clamp(bookProgress, 0, 1).toFixed(4);
-    const ip = clamp(italiaProgress, 0, 1).toFixed(4);
     track.style.setProperty('--book-progress', bp);
-    track.style.setProperty('--italia-p', ip);
-    if (italiaDiorama) {
-      italiaDiorama.style.setProperty('--italia-p', ip);
-    }
-    const isOpen = bookProgress >= 0.72;
+    const isOpen = bookProgress >= 0.6;
     track.classList.toggle('is-book-open', isOpen);
-    if (spread && bookProgress >= 0.3) {
+    if (spread && bookProgress >= 0.25) {
       spread.querySelectorAll('[data-reveal]').forEach((el) => {
         el.classList.add('is-revealed');
       });
@@ -286,15 +272,14 @@ function initBookOpening(reducedMotionQuery, desktopQuery) {
   const updateFromScroll = () => {
     ticking = false;
     if (!isPinnedMode()) {
-      writeProgress(0, 0);
+      writeProgress(0);
       return;
     }
 
     const rect = track.getBoundingClientRect();
     const scrollable = Math.max(1, rect.height - window.innerHeight);
     const progress = clamp(-rect.top / scrollable, 0, 1);
-    const italiaProgress = clamp(progress / 0.68, 0, 1);
-    writeProgress(progress, italiaProgress);
+    writeProgress(progress);
   };
 
   const onScrollOrResize = () => {
@@ -325,15 +310,8 @@ function initBookOpening(reducedMotionQuery, desktopQuery) {
     }
   };
 
-  const cleanupPointer = bindPointerDepth(stage || track, italiaDiorama, {
-    prefix: 'italia',
-    reducedMotionQuery,
-    desktopQuery,
-  });
-
   if (reducedMotionQuery.matches) {
-    writeProgress(0, 0);
-    cleanupPointer();
+    writeProgress(0);
     return () => {};
   }
 
@@ -368,8 +346,7 @@ function initBookOpening(reducedMotionQuery, desktopQuery) {
     if (typeof desktopQuery.removeEventListener === 'function') {
       desktopQuery.removeEventListener('change', onDesktopChange);
     }
-    cleanupPointer();
-    writeProgress(0, 0);
+    writeProgress(0);
   };
 }
 

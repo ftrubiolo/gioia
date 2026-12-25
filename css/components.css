@@ -90,30 +90,16 @@
 .site-header:not(.is-scrolled):not(.is-nav-open)::before {
   content: "";
   position: absolute;
-  inset: 0 0 -16px 50%;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
   background-image: linear-gradient(
     180deg,
     var(--surface-header-scrolled) 0%,
-    var(--surface-header-scrolled) 62%,
+    var(--surface-header-scrolled) 70%,
     transparent 100%
   );
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  -webkit-mask-image: linear-gradient(
-    180deg,
-    var(--ink-primary) 0%,
-    var(--ink-primary) 66%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    180deg,
-    var(--ink-primary) 0%,
-    var(--ink-primary) 66%,
-    transparent 100%
-  );
-  opacity: 1;
+  opacity: 0;
   transition: opacity var(--duration-base) var(--ease-out);
 }
 
@@ -138,7 +124,6 @@
   justify-content: space-between;
   gap: var(--space-5);
   height: 100%;
-  padding-inline-start: 2.25rem;
 }
 
 .site-header__brand {

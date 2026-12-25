@@ -81,12 +81,77 @@
 
     <main id="contenido">
       <section class="book-track" id="inicio" data-book-track aria-labelledby="hero-title">
-        <div class="book-stage" data-book-stage>
-          <div class="book-closed" data-book-closed>
-            <div class="book-spiral" aria-hidden="true"></div>
+        <div class="book-stage paper-grain paper-grain--soft" data-book-stage>
+          <div class="book-notebook" data-book-notebook>
+            <div class="book-notebook__stack" aria-hidden="true"></div>
+
+            <div
+              class="book-spread essence paper-grain paper-grain--soft"
+              id="esencia"
+              role="region"
+              aria-labelledby="essence-title"
+              data-book-spread
+            >
+              <span class="book-spread__holes" aria-hidden="true"></span>
+              <span class="book-spread__spiral-shadow" aria-hidden="true"></span>
+              <span class="book-spread__cast-shadow" aria-hidden="true"></span>
+
+              <div class="container essence__grid">
+                <div class="essence__page essence__page--left">
+                  <figure class="essence__photo" data-reveal>
+                    <span class="tape tape--left" aria-hidden="true"></span>
+                    <span class="tape tape--right" aria-hidden="true"></span>
+                    <div class="essence__photo-sheet">
+                      <img
+                        class="essence__img"
+                        src="assets/villa-tarde.png"
+                        alt="Patio italiano bajo olivos con mesa redonda de piedra, dos sillas tejidas, jarra de cerámica, vasos, cítricos y cuadernos abiertos con lápices"
+                        width="1024"
+                        height="1024"
+                        loading="eager"
+                        decoding="sync"
+                      />
+                    </div>
+                    <figcaption class="hand-note essence__caption">
+                      Tarde de charla, café y cuadernos abiertos.
+                    </figcaption>
+                  </figure>
+                </div>
+
+                <div class="essence__page essence__page--right">
+                  <div class="essence__copy" data-reveal>
+                    <h2 id="essence-title">Un cuaderno abierto hacia Italia</h2>
+                    <p class="essence__text">
+                      En Gioia aprendés italiano como se habla de verdad: alrededor de una mesa, entre canciones, historias de viaje, recetas y conversaciones que arrancan desde el primer día.
+                    </p>
+                    <p class="essence__text">
+                      Trabajamos con grupos chicos para que puedas escuchar, preguntar y animarte sin apuro, tanto si te conectás en vivo desde casa como si venís a clase presencial.
+                    </p>
+
+                    <dl class="essence__pillars">
+                      <div class="essence__pillar">
+                        <dt>Idioma vivo</dt>
+                        <dd>Expresiones reales de todos los días, no frases armadas solo para aprobar un examen.</dd>
+                      </div>
+                      <div class="essence__pillar">
+                        <dt>Cultura en cada clase</dt>
+                        <dd>Cine, música, cocina, literatura y costumbres que le dan sentido a cada palabra.</dd>
+                      </div>
+                      <div class="essence__pillar">
+                        <dt>Ritmo cercano</dt>
+                        <dd>Grupos reducidos con acompañamiento real, sin apuro y con lugar para hablar siempre.</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </div>
 
             <div class="book-cover" data-book-cover>
               <div class="book-cover__face book-cover__front paper-grain">
+                <span class="book-cover__holes" aria-hidden="true"></span>
+                <span class="book-cover__frame" aria-hidden="true"></span>
+
                 <svg class="hero__airmail" viewBox="0 0 360 120" fill="none" aria-hidden="true">
                   <path
                     d="M12 92C86 38 178 18 338 56"
@@ -110,227 +175,75 @@
                   </div>
                   <p class="hand-note book-cover__note" aria-hidden="true">Andiamo!</p>
                 </div>
+
+                <svg class="postal-cancel book-cover__cancel" viewBox="0 0 180 180" aria-hidden="true">
+                  <defs>
+                    <path id="cancel-ring-hero-top" d="M 90,90 m -62,0 a 62,62 0 1,1 124,0" />
+                    <path id="cancel-ring-hero-bottom" d="M 90,90 m 62,0 a 62,62 0 1,1 -124,0" />
+                  </defs>
+                  <circle cx="90" cy="90" r="80" fill="none" stroke="currentColor" stroke-width="2" />
+                  <circle cx="90" cy="90" r="46" fill="none" stroke="currentColor" stroke-width="1.4" />
+                  <text class="postal-cancel__text" fill="currentColor">
+                    <textPath href="#cancel-ring-hero-top" startOffset="50%" text-anchor="middle">
+                      GIOIA · ITALIA
+                    </textPath>
+                  </text>
+                  <text class="postal-cancel__text" fill="currentColor">
+                    <textPath href="#cancel-ring-hero-bottom" startOffset="50%" text-anchor="middle">
+                      BENVENUTI
+                    </textPath>
+                  </text>
+                  <text class="postal-cancel__center" x="90" y="88" text-anchor="middle" fill="currentColor">
+                    POSTA
+                  </text>
+                  <text class="postal-cancel__sub" x="90" y="106" text-anchor="middle" fill="currentColor">
+                    VIVA
+                  </text>
+                </svg>
               </div>
 
               <div class="book-cover__face book-cover__back paper-grain paper-grain--soft" aria-hidden="true">
                 <span class="book-cover__inside-rule"></span>
-              </div>
-            </div>
-
-            <div class="book-folio" data-book-folio>
-              <span class="book-folio__spine" aria-hidden="true"></span>
-              <span class="book-folio__edges" aria-hidden="true"></span>
-
-              <div
-                class="diorama diorama--italia"
-                data-diorama="italia"
-                role="img"
-                aria-label="Diorama ilustrado estilo póster vintage de un anfiteatro romano, una torre inclinada de terracota, cipreses, praderas y ramas de olivo bajo un sol dorado y cielo salvia"
-              >
-                <img
-                  class="diorama__layer diorama__layer--bg"
-                  src="assets/layers/stamp-bg.webp"
-                  alt=""
-                  width="864"
-                  height="1152"
-                  decoding="async"
-                  fetchpriority="high"
-                  aria-hidden="true"
-                  data-layer="bg"
-                  data-depth="0.06"
-                />
-
-                <svg
-                  class="diorama__layer diorama__sky-svg"
-                  viewBox="0 0 864 1152"
-                  preserveAspectRatio="xMidYMid slice"
-                  aria-hidden="true"
-                  data-layer="sky"
-                  data-depth="0.1"
-                >
-                  <g class="diorama__cloud">
-                    <path
-                      d="M210 388c-20 0-34-12-34-26 0-12 10-22 24-25 6-20 26-34 50-34 26 0 48 16 53 38 15 2 27 12 27 24 0 13-14 23-32 23H210z"
-                      fill="currentColor"
-                    />
-                  </g>
-                  <g class="diorama__sun" transform="translate(590 270)">
-                    <g class="diorama__sun-rays" stroke="currentColor" stroke-width="5" stroke-linecap="round">
-                      <line x1="0" y1="-102" x2="0" y2="-152" />
-                      <line x1="0" y1="102" x2="0" y2="152" />
-                      <line x1="-102" y1="0" x2="-152" y2="0" />
-                      <line x1="102" y1="0" x2="152" y2="0" />
-                      <line x1="-72" y1="-72" x2="-108" y2="-108" />
-                      <line x1="72" y1="-72" x2="108" y2="-108" />
-                      <line x1="-72" y1="72" x2="-108" y2="108" />
-                      <line x1="72" y1="72" x2="108" y2="108" />
-                      <line x1="-39" y1="-94" x2="-58" y2="-140" />
-                      <line x1="39" y1="-94" x2="58" y2="-140" />
-                      <line x1="-94" y1="-39" x2="-140" y2="-58" />
-                      <line x1="94" y1="-39" x2="140" y2="-58" />
-                      <line x1="-94" y1="39" x2="-140" y2="58" />
-                      <line x1="94" y1="39" x2="140" y2="58" />
-                      <line x1="-39" y1="94" x2="-58" y2="140" />
-                      <line x1="39" y1="94" x2="58" y2="140" />
-                    </g>
-                    <circle class="diorama__sun-core" cx="0" cy="0" r="76" />
-                  </g>
-                </svg>
-
-                <img
-                  class="diorama__layer diorama__layer--colosseum"
-                  src="assets/layers/stamp-colosseum.webp"
-                  alt=""
-                  width="864"
-                  height="1152"
-                  decoding="async"
-                  fetchpriority="high"
-                  aria-hidden="true"
-                  data-layer="colosseum"
-                  data-depth="0.22"
-                />
-                <img
-                  class="diorama__layer diorama__layer--campanile"
-                  src="assets/layers/stamp-campanile.webp"
-                  alt=""
-                  width="864"
-                  height="1152"
-                  decoding="async"
-                  fetchpriority="high"
-                  aria-hidden="true"
-                  data-layer="campanile"
-                  data-depth="0.30"
-                />
-                <img
-                  class="diorama__layer diorama__layer--meadow"
-                  src="assets/layers/stamp-meadow.webp"
-                  alt=""
-                  width="864"
-                  height="1152"
-                  decoding="async"
-                  aria-hidden="true"
-                  data-layer="meadow"
-                  data-depth="0.44"
-                />
-                <img
-                  class="diorama__layer diorama__layer--foreground"
-                  src="assets/layers/stamp-foreground.webp"
-                  alt=""
-                  width="864"
-                  height="1152"
-                  decoding="async"
-                  aria-hidden="true"
-                  data-layer="foreground"
-                  data-depth="0.62"
-                />
-                <img
-                  class="diorama__layer diorama__layer--branch-left"
-                  src="assets/layers/stamp-branch-left.webp"
-                  alt=""
-                  width="864"
-                  height="1152"
-                  decoding="async"
-                  aria-hidden="true"
-                  data-layer="branch-left"
-                  data-depth="0.72"
-                />
-                <img
-                  class="diorama__layer diorama__layer--branch-right"
-                  src="assets/layers/stamp-branch-right.webp"
-                  alt=""
-                  width="864"
-                  height="1152"
-                  decoding="async"
-                  aria-hidden="true"
-                  data-layer="branch-right"
-                  data-depth="0.72"
-                />
-              </div>
-
-              <svg class="postal-cancel book-folio__cancel" viewBox="0 0 180 180" aria-hidden="true">
-                <defs>
-                  <path id="cancel-ring-hero-top" d="M 90,90 m -62,0 a 62,62 0 1,1 124,0" />
-                  <path id="cancel-ring-hero-bottom" d="M 90,90 m 62,0 a 62,62 0 1,1 -124,0" />
-                </defs>
-                <circle cx="90" cy="90" r="80" fill="none" stroke="currentColor" stroke-width="2" />
-                <circle cx="90" cy="90" r="46" fill="none" stroke="currentColor" stroke-width="1.4" />
-                <text class="postal-cancel__text" fill="currentColor">
-                  <textPath href="#cancel-ring-hero-top" startOffset="50%" text-anchor="middle">
-                    GIOIA · ITALIA
-                  </textPath>
-                </text>
-                <text class="postal-cancel__text" fill="currentColor">
-                  <textPath href="#cancel-ring-hero-bottom" startOffset="50%" text-anchor="middle">
-                    BENVENUTI
-                  </textPath>
-                </text>
-                <text class="postal-cancel__center" x="90" y="88" text-anchor="middle" fill="currentColor">
-                  POSTA
-                </text>
-                <text class="postal-cancel__sub" x="90" y="106" text-anchor="middle" fill="currentColor">
-                  VIVA
-                </text>
-              </svg>
-            </div>
-          </div>
-
-          <div
-            class="book-spread essence paper-grain paper-grain--soft"
-            id="esencia"
-            role="region"
-            aria-labelledby="essence-title"
-            data-book-spread
-          >
-            <span class="book-spread__gutter" aria-hidden="true"></span>
-
-            <div class="container essence__grid">
-              <div class="essence__page essence__page--left">
-                <figure class="essence__photo" data-reveal>
-                  <span class="tape tape--left" aria-hidden="true"></span>
-                  <span class="tape tape--right" aria-hidden="true"></span>
-                  <div class="essence__photo-sheet">
-                    <img
-                      class="essence__img"
-                      src="assets/villa-tarde.png"
-                      alt="Patio italiano bajo olivos con mesa redonda de piedra, dos sillas tejidas, jarra de cerámica, vasos, cítricos y cuadernos abiertos con lápices"
-                      width="1024"
-                      height="1024"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <figcaption class="hand-note essence__caption">
-                    Tarde de charla, café y cuadernos abiertos.
-                  </figcaption>
-                </figure>
-              </div>
-
-              <div class="essence__page essence__page--right">
-                <div class="essence__copy" data-reveal>
-                  <h2 id="essence-title">Un cuaderno abierto hacia Italia</h2>
-                  <p class="essence__text">
-                    En Gioia aprendés italiano como se habla de verdad: alrededor de una mesa, entre canciones, historias de viaje, recetas y conversaciones que arrancan desde el primer día.
-                  </p>
-                  <p class="essence__text">
-                    Trabajamos con grupos chicos para que puedas escuchar, preguntar y animarte sin apuro, tanto si te conectás en vivo desde casa como si venís a clase presencial.
-                  </p>
-
-                  <dl class="essence__pillars">
-                    <div class="essence__pillar">
-                      <dt>Idioma vivo</dt>
-                      <dd>Expresiones reales de todos los días, no frases armadas solo para aprobar un examen.</dd>
-                    </div>
-                    <div class="essence__pillar">
-                      <dt>Cultura en cada clase</dt>
-                      <dd>Cine, música, cocina, literatura y costumbres que le dan sentido a cada palabra.</dd>
-                    </div>
-                    <div class="essence__pillar">
-                      <dt>Ritmo cercano</dt>
-                      <dd>Grupos reducidos con acompañamiento real, sin apuro y con lugar para hablar siempre.</dd>
-                    </div>
-                  </dl>
+                <span class="book-cover__holes book-cover__holes--back"></span>
+                <div class="book-cover__exlibris">
+                  <p class="book-cover__exlibris-label">Ex libris · Accademia Gioia</p>
+                  <p class="hand-note book-cover__exlibris-note">Quaderno n° 01 — Aprender sin apuro</p>
                 </div>
               </div>
+            </div>
+
+            <div class="book-spiral" aria-hidden="true">
+              <svg class="book-spiral__svg" width="100%" height="52" aria-hidden="true">
+                <defs>
+                  <linearGradient id="spiral-wire-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="var(--accent-spiral-deep)" />
+                    <stop offset="28%" stop-color="var(--accent-spiral)" />
+                    <stop offset="52%" stop-color="var(--accent-spiral-highlight)" />
+                    <stop offset="76%" stop-color="var(--accent-spiral)" />
+                    <stop offset="100%" stop-color="var(--accent-spiral-deep)" />
+                  </linearGradient>
+                  <pattern id="spiral-loop-tile" width="56" height="52" patternUnits="userSpaceOnUse">
+                    <!-- Contact shadow cast softly below the twin wire legs -->
+                    <rect x="19" y="34" width="6" height="10" rx="3" fill="var(--book-spine-shadow)" opacity="0.45" />
+                    <rect x="31" y="34" width="6" height="10" rx="3" fill="var(--book-spine-shadow)" opacity="0.45" />
+                    <!-- Twin bronze double-loop wires wrapping cleanly over the top edge -->
+                    <rect x="19.5" y="4" width="5" height="33" rx="2.5" fill="url(#spiral-wire-grad)" />
+                    <rect x="31.5" y="4" width="5" height="33" rx="2.5" fill="url(#spiral-wire-grad)" />
+                    <!-- Top horizontal arch highlight tying the wire curve -->
+                    <path
+                      d="M22 4.8 C22 2.2, 24.5 2.2, 24.5 4.8 M34 4.8 C34 2.2, 36.5 2.2, 36.5 4.8"
+                      fill="none"
+                      stroke="var(--accent-spiral-highlight)"
+                      stroke-width="1"
+                      opacity="0.65"
+                    />
+                    <!-- Subtle specular ridge on each vertical wire -->
+                    <line x1="21.8" y1="7" x2="21.8" y2="33" stroke="var(--book-fold-glint)" stroke-width="0.9" opacity="0.55" />
+                    <line x1="33.8" y1="7" x2="33.8" y2="33" stroke="var(--book-fold-glint)" stroke-width="0.9" opacity="0.55" />
+                  </pattern>
+                </defs>
+                <rect x="0" y="0" width="100%" height="52" fill="url(#spiral-loop-tile)" />
+              </svg>
             </div>
           </div>
         </div>
