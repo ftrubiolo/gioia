@@ -163,43 +163,165 @@
                   <path d="M322 44l20 12-22 6 6-8-4-10z" fill="currentColor" />
                 </svg>
 
-                <div class="hero__copy">
-                  <h1 id="hero-title" class="hero__title" data-hero-item>
-                    Italiano para vivirlo, no solo estudiarlo
-                  </h1>
-                  <p class="hero__subtitle" data-hero-item>
-                    Clases online en vivo y presenciales con cultura real, conversación cotidiana y el gusto de aprender sin apuro. Benvenuti a Gioia.
-                  </p>
-                  <div class="hero__actions" data-hero-item>
-                    <a class="btn btn--primary" href="#contacto">Reservá tu lugar</a>
+                <div class="hero__grid">
+                  <div class="hero__copy">
+                    <h1 id="hero-title" class="hero__title" data-hero-item>
+                      Italiano para vivirlo, no solo estudiarlo
+                    </h1>
+                    <p class="hero__subtitle" data-hero-item>
+                      Clases online en vivo y presenciales con cultura real, conversación cotidiana y el gusto de aprender sin apuro. Benvenuti a Gioia.
+                    </p>
+                    <div class="hero__actions" data-hero-item>
+                      <a class="btn btn--primary" href="#contacto">Reservá tu lugar</a>
+                    </div>
+                    <p class="hand-note book-cover__note" aria-hidden="true">Andiamo!</p>
                   </div>
-                  <p class="hand-note book-cover__note" aria-hidden="true">Andiamo!</p>
-                </div>
 
-                <svg class="postal-cancel book-cover__cancel" viewBox="0 0 180 180" aria-hidden="true">
-                  <defs>
-                    <path id="cancel-ring-hero-top" d="M 90,90 m -62,0 a 62,62 0 1,1 124,0" />
-                    <path id="cancel-ring-hero-bottom" d="M 90,90 m 62,0 a 62,62 0 1,1 -124,0" />
-                  </defs>
-                  <circle cx="90" cy="90" r="80" fill="none" stroke="currentColor" stroke-width="2" />
-                  <circle cx="90" cy="90" r="46" fill="none" stroke="currentColor" stroke-width="1.4" />
-                  <text class="postal-cancel__text" fill="currentColor">
-                    <textPath href="#cancel-ring-hero-top" startOffset="50%" text-anchor="middle">
-                      GIOIA · ITALIA
-                    </textPath>
-                  </text>
-                  <text class="postal-cancel__text" fill="currentColor">
-                    <textPath href="#cancel-ring-hero-bottom" startOffset="50%" text-anchor="middle">
-                      BENVENUTI
-                    </textPath>
-                  </text>
-                  <text class="postal-cancel__center" x="90" y="88" text-anchor="middle" fill="currentColor">
-                    POSTA
-                  </text>
-                  <text class="postal-cancel__sub" x="90" y="106" text-anchor="middle" fill="currentColor">
-                    VIVA
-                  </text>
-                </svg>
+                  <div class="hero__stamp-wrap" data-hero-item>
+                    <div class="italia-stamp hero__stamp">
+                      <div class="italia-stamp__sheet">
+                        <div class="italia-stamp__frame">
+                          <div
+                            class="diorama diorama--italia"
+                            data-diorama="italia-cover"
+                            role="img"
+                            aria-label="Diorama ilustrado estilo póster vintage de un anfiteatro romano, una torre inclinada de terracota, cipreses, praderas y ramas de olivo bajo un sol dorado y cielo salvia"
+                          >
+                            <img
+                              class="diorama__layer diorama__layer--bg"
+                              src="assets/layers/stamp-bg.webp"
+                              alt=""
+                              width="864"
+                              height="1152"
+                              decoding="async"
+                              fetchpriority="high"
+                              aria-hidden="true"
+                            />
+                            <svg
+                              class="diorama__layer diorama__sky-svg"
+                              viewBox="0 0 864 1152"
+                              preserveAspectRatio="xMidYMid slice"
+                              aria-hidden="true"
+                            >
+                              <g class="diorama__cloud">
+                                <path
+                                  d="M210 388c-20 0-34-12-34-26 0-12 10-22 24-25 6-20 26-34 50-34 26 0 48 16 53 38 15 2 27 12 27 24 0 13-14 23-32 23H210z"
+                                  fill="currentColor"
+                                />
+                              </g>
+                              <g class="diorama__birds diorama__birds--italia" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                                <path d="M298 308c6-6 13-6 17-1 4-5 11-5 17 1" />
+                                <path d="M340 288c4-5 9-5 12-1 3-4 8-4 12 1" />
+                              </g>
+                              <g class="diorama__sun" transform="translate(590 270)">
+                                <g class="diorama__sun-rays" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+                                  <line x1="0" y1="-102" x2="0" y2="-152" />
+                                  <line x1="0" y1="102" x2="0" y2="152" />
+                                  <line x1="-102" y1="0" x2="-152" y2="0" />
+                                  <line x1="102" y1="0" x2="152" y2="0" />
+                                  <line x1="-72" y1="-72" x2="-108" y2="-108" />
+                                  <line x1="72" y1="-72" x2="108" y2="-108" />
+                                  <line x1="-72" y1="72" x2="-108" y2="108" />
+                                  <line x1="72" y1="72" x2="108" y2="108" />
+                                  <line x1="-39" y1="-94" x2="-58" y2="-140" />
+                                  <line x1="39" y1="-94" x2="58" y2="-140" />
+                                  <line x1="-94" y1="-39" x2="-140" y2="-58" />
+                                  <line x1="94" y1="-39" x2="140" y2="-58" />
+                                  <line x1="-94" y1="39" x2="-140" y2="58" />
+                                  <line x1="94" y1="39" x2="140" y2="58" />
+                                  <line x1="-39" y1="94" x2="-58" y2="140" />
+                                  <line x1="39" y1="94" x2="58" y2="140" />
+                                </g>
+                                <circle class="diorama__sun-core" cx="0" cy="0" r="76" />
+                              </g>
+                            </svg>
+                            <img
+                              class="diorama__layer diorama__layer--colosseum"
+                              src="assets/layers/stamp-colosseum.webp"
+                              alt=""
+                              width="864"
+                              height="1152"
+                              decoding="async"
+                              fetchpriority="high"
+                              aria-hidden="true"
+                            />
+                            <img
+                              class="diorama__layer diorama__layer--campanile"
+                              src="assets/layers/stamp-campanile.webp"
+                              alt=""
+                              width="864"
+                              height="1152"
+                              decoding="async"
+                              fetchpriority="high"
+                              aria-hidden="true"
+                            />
+                            <img
+                              class="diorama__layer diorama__layer--meadow"
+                              src="assets/layers/stamp-meadow.webp"
+                              alt=""
+                              width="864"
+                              height="1152"
+                              decoding="async"
+                              aria-hidden="true"
+                            />
+                            <img
+                              class="diorama__layer diorama__layer--foreground"
+                              src="assets/layers/stamp-foreground.webp"
+                              alt=""
+                              width="864"
+                              height="1152"
+                              decoding="async"
+                              aria-hidden="true"
+                            />
+                            <img
+                              class="diorama__layer diorama__layer--branch-left"
+                              src="assets/layers/stamp-branch-left.webp"
+                              alt=""
+                              width="864"
+                              height="1152"
+                              decoding="async"
+                              aria-hidden="true"
+                            />
+                            <img
+                              class="diorama__layer diorama__layer--branch-right"
+                              src="assets/layers/stamp-branch-right.webp"
+                              alt=""
+                              width="864"
+                              height="1152"
+                              decoding="async"
+                              aria-hidden="true"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      <svg class="postal-cancel book-cover__cancel" viewBox="0 0 180 180" aria-hidden="true">
+                        <defs>
+                          <path id="cancel-ring-hero-top" d="M 90,90 m -62,0 a 62,62 0 1,1 124,0" />
+                          <path id="cancel-ring-hero-bottom" d="M 90,90 m 62,0 a 62,62 0 1,1 -124,0" />
+                        </defs>
+                        <circle cx="90" cy="90" r="80" fill="none" stroke="currentColor" stroke-width="2" />
+                        <circle cx="90" cy="90" r="46" fill="none" stroke="currentColor" stroke-width="1.4" />
+                        <text class="postal-cancel__text" fill="currentColor">
+                          <textPath href="#cancel-ring-hero-top" startOffset="50%" text-anchor="middle">
+                            GIOIA · ITALIA
+                          </textPath>
+                        </text>
+                        <text class="postal-cancel__text" fill="currentColor">
+                          <textPath href="#cancel-ring-hero-bottom" startOffset="50%" text-anchor="middle">
+                            BENVENUTI
+                          </textPath>
+                        </text>
+                        <text class="postal-cancel__center" x="90" y="88" text-anchor="middle" fill="currentColor">
+                          POSTA
+                        </text>
+                        <text class="postal-cancel__sub" x="90" y="106" text-anchor="middle" fill="currentColor">
+                          VIVA
+                        </text>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               <div class="book-cover__face book-cover__back paper-grain paper-grain--soft" aria-hidden="true">
@@ -684,69 +806,191 @@
 
       <section class="section journey paper-grain paper-grain--soft" id="recorrido" aria-labelledby="journey-title">
         <div class="container">
-          <div class="section__header" data-reveal>
-            <h2 id="journey-title">Cómo se aprende en Gioia</h2>
-            <p class="section__intro">
-              Un recorrido claro para pasar de entender palabras sueltas a sostener una charla entera.
-            </p>
-          </div>
-
-          <div class="journey__route" data-journey-route>
-            <svg class="journey__svg" viewBox="0 0 1000 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true" data-journey-svg>
-              <path
-                class="journey__path-base"
-                d="M 80,94 C 240,18 360,122 500,66 C 640,10 770,120 920,54"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-dasharray="6 10"
-                stroke-linecap="round"
-              />
-              <path
-                class="journey__path-progress"
-                data-journey-path
-                d="M 80,94 C 240,18 360,122 500,66 C 640,10 770,120 920,54"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.6"
-                stroke-linecap="round"
-              />
-              <circle class="journey__pin" cx="80" cy="94" r="6" fill="currentColor" />
-              <circle class="journey__pin" cx="500" cy="66" r="6" fill="currentColor" />
-              <circle class="journey__pin" cx="920" cy="54" r="6" fill="currentColor" />
-              <g class="journey__plane" data-journey-plane transform="translate(80 94)">
-                <path
-                  d="M-14 -9 L16 0 L-14 9 L-7 0 Z"
-                  fill="currentColor"
-                />
-              </g>
-            </svg>
-
-            <ol class="journey__stops">
-              <li class="journey__stop" data-reveal>
-                <h3 class="journey__stop-title display-script">Escuchá</h3>
-                <p class="journey__stop-text">
-                  Entrás al idioma por el oído: diálogos reales, música, audios breves y situaciones de todos los días.
+          <div class="journey__layout">
+            <div class="journey__main">
+              <div class="section__header" data-reveal>
+                <h2 id="journey-title">Cómo se aprende en Gioia</h2>
+                <p class="section__intro">
+                  Un recorrido claro para pasar de entender palabras sueltas a sostener una charla entera.
                 </p>
-                <p class="hand-note journey__stop-note">Primeras palabras</p>
-              </li>
+              </div>
 
-              <li class="journey__stop" data-reveal>
-                <h3 class="journey__stop-title display-script">Practicá</h3>
-                <p class="journey__stop-text">
-                  Hablás en voz alta desde la primera clase, con correcciones amables y consignas pensadas para tu nivel.
-                </p>
-                <p class="hand-note journey__stop-note">Sin miedo a equivocarte</p>
-              </li>
+              <div class="journey__route" data-journey-route>
+                <svg class="journey__svg" viewBox="0 0 1000 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true" data-journey-svg>
+                  <path
+                    class="journey__path-base"
+                    d="M 80,94 C 240,18 360,122 500,66 C 640,10 770,120 920,54"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-dasharray="6 10"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    class="journey__path-progress"
+                    data-journey-path
+                    d="M 80,94 C 240,18 360,122 500,66 C 640,10 770,120 920,54"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                  <circle class="journey__pin" cx="80" cy="94" r="6" fill="currentColor" />
+                  <circle class="journey__pin" cx="500" cy="66" r="6" fill="currentColor" />
+                  <circle class="journey__pin" cx="920" cy="54" r="6" fill="currentColor" />
+                  <g class="journey__plane" data-journey-plane transform="translate(80 94)">
+                    <path
+                      d="M-14 -9 L16 0 L-14 9 L-7 0 Z"
+                      fill="currentColor"
+                    />
+                  </g>
+                </svg>
 
-              <li class="journey__stop" data-reveal>
-                <h3 class="journey__stop-title display-script">Viví</h3>
-                <p class="journey__stop-text">
-                  Llevás el italiano a la mesa, a los libros, a tus viajes o a una charla tranquila entre amigos.
-                </p>
-                <p class="hand-note journey__stop-note">Andiamo avanti</p>
-              </li>
-            </ol>
+                <ol class="journey__stops">
+                  <li class="journey__stop" data-reveal>
+                    <h3 class="journey__stop-title display-script">Escuchá</h3>
+                    <p class="journey__stop-text">
+                      Entrás al idioma por el oído: diálogos reales, música, audios breves y situaciones de todos los días.
+                    </p>
+                    <p class="hand-note journey__stop-note">Primeras palabras</p>
+                  </li>
+
+                  <li class="journey__stop" data-reveal>
+                    <h3 class="journey__stop-title display-script">Practicá</h3>
+                    <p class="journey__stop-text">
+                      Hablás en voz alta desde la primera clase, con correcciones amables y consignas pensadas para tu nivel.
+                    </p>
+                    <p class="hand-note journey__stop-note">Sin miedo a equivocarte</p>
+                  </li>
+
+                  <li class="journey__stop" data-reveal>
+                    <h3 class="journey__stop-title display-script">Viví</h3>
+                    <p class="journey__stop-text">
+                      Llevás el italiano a la mesa, a los libros, a tus viajes o a una charla tranquila entre amigos.
+                    </p>
+                    <p class="hand-note journey__stop-note">Andiamo avanti</p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <figure class="journey__poster" data-reveal>
+              <div class="italia-stamp journey__stamp">
+                <div class="italia-stamp__sheet">
+                  <div class="italia-stamp__frame">
+                    <div
+                      class="diorama diorama--costa"
+                      data-diorama="costa-journey"
+                      role="img"
+                      aria-label="Diorama ilustrado estilo póster vintage de un pueblo costero italiano de terracota sobre un acantilado, un velero de madera navegando sobre un mar salvia tranquilo y ramas de limonero bajo un sol dorado"
+                    >
+                      <img
+                        class="diorama__layer diorama__layer--costa-bg"
+                        src="assets/layers/costa-bg.webp"
+                        alt=""
+                        width="864"
+                        height="1152"
+                        loading="lazy"
+                        decoding="async"
+                        aria-hidden="true"
+                      />
+                      <svg
+                        class="diorama__layer diorama__costa-sky"
+                        viewBox="0 0 864 1152"
+                        preserveAspectRatio="xMidYMid slice"
+                        aria-hidden="true"
+                      >
+                        <g class="diorama__sun" transform="translate(415 258)">
+                          <g class="diorama__sun-rays" stroke="currentColor" stroke-width="4.5" stroke-linecap="round">
+                            <line x1="0" y1="-88" x2="0" y2="-130" />
+                            <line x1="0" y1="88" x2="0" y2="130" />
+                            <line x1="-88" y1="0" x2="-130" y2="0" />
+                            <line x1="88" y1="0" x2="130" y2="0" />
+                            <line x1="-62" y1="-62" x2="-92" y2="-92" />
+                            <line x1="62" y1="-62" x2="92" y2="-92" />
+                            <line x1="-62" y1="62" x2="-92" y2="92" />
+                            <line x1="62" y1="62" x2="92" y2="92" />
+                            <line x1="-34" y1="-81" x2="-50" y2="-120" />
+                            <line x1="34" y1="-81" x2="50" y2="-120" />
+                            <line x1="-81" y1="-34" x2="-120" y2="-50" />
+                            <line x1="81" y1="-34" x2="120" y2="-50" />
+                            <line x1="-81" y1="34" x2="-120" y2="50" />
+                            <line x1="81" y1="34" x2="120" y2="50" />
+                            <line x1="-34" y1="81" x2="-50" y2="120" />
+                            <line x1="34" y1="81" x2="50" y2="120" />
+                          </g>
+                          <circle class="diorama__sun-core" cx="0" cy="0" r="64" />
+                        </g>
+                        <g class="diorama__cloud diorama__cloud--costa">
+                          <path
+                            d="M150 470c-18 0-30-10-30-22 0-11 9-20 22-22 5-18 22-30 44-30 22 0 42 14 46 34 13 2 24 10 24 20 0 11-12 20-28 20H150z"
+                            fill="currentColor"
+                          />
+                        </g>
+                        <g class="diorama__birds diorama__birds--costa" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                          <path d="M180 410c6-6 13-6 17-1 4-5 11-5 17 1" />
+                          <path d="M228 386c4-5 10-5 13-1 3-4 9-4 13 1" />
+                          <path d="M258 424c4-4 8-4 11-1 3-3 7-3 11 1" />
+                        </g>
+                      </svg>
+                      <img
+                        class="diorama__layer diorama__layer--costa-village"
+                        src="assets/layers/costa-village.webp"
+                        alt=""
+                        width="864"
+                        height="1152"
+                        loading="lazy"
+                        decoding="async"
+                        aria-hidden="true"
+                      />
+                      <svg
+                        class="diorama__layer diorama__costa-water"
+                        viewBox="0 0 864 1152"
+                        preserveAspectRatio="xMidYMid slice"
+                        aria-hidden="true"
+                      >
+                        <path class="diorama__wave diorama__wave--1" d="M380 860q40-7 80 0t80 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                        <path class="diorama__wave diorama__wave--2" d="M510 925q50-8 100 0t100 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
+                        <path class="diorama__wave diorama__wave--3" d="M40 778q36-6 72 0t72 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                        <ellipse class="diorama__boat-ripple" cx="248" cy="1076" rx="140" ry="12" fill="none" stroke="currentColor" stroke-width="3" />
+                      </svg>
+                      <div class="diorama__costa-boat-wrap" aria-hidden="true">
+                        <img
+                          class="diorama__costa-boat"
+                          src="assets/layers/costa-boat.webp"
+                          alt=""
+                          width="380"
+                          height="409"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                      <img
+                        class="diorama__layer diorama__layer--costa-branch-left"
+                        src="assets/layers/costa-branch-left.webp"
+                        alt=""
+                        width="864"
+                        height="1152"
+                        loading="lazy"
+                        decoding="async"
+                        aria-hidden="true"
+                      />
+                      <img
+                        class="diorama__layer diorama__layer--costa-branch-right"
+                        src="assets/layers/costa-branch-right.webp"
+                        alt=""
+                        width="864"
+                        height="1152"
+                        loading="lazy"
+                        decoding="async"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="hand-note journey__poster-caption">Destinazione: Italia</figcaption>
+            </figure>
           </div>
         </div>
       </section>

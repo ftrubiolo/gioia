@@ -184,8 +184,8 @@
   justify-content: center;
   padding:
     calc(var(--space-7) + var(--space-3))
-    clamp(var(--space-5), 6vw, var(--space-9))
-    var(--space-7);
+    clamp(var(--space-5), 5vw, var(--space-8))
+    var(--space-6);
   background-color: var(--surface-kraft);
   background-image: var(--bg-kraft-cover);
   border: 1px solid var(--book-cover-edge);
@@ -292,29 +292,52 @@
   transform: rotate(-1.5deg);
 }
 
-/* Subtle decorative airmail arc on the kraft cover */
+/* Subtle decorative airmail arc connecting cover copy to the stamp */
 .hero__airmail {
   position: absolute;
-  top: clamp(3.25rem, 5.5vw, 4.75rem);
-  right: clamp(2.5rem, 6vw, 5.25rem);
+  top: clamp(5rem, 7vw, 6.5rem);
+  left: clamp(36%, 40%, 44%);
   z-index: var(--z-decor);
-  width: clamp(10rem, 17vw, 16rem);
+  width: clamp(9rem, 15vw, 13.5rem);
   height: auto;
   color: var(--ink-on-kraft-muted);
   opacity: 0.44;
   pointer-events: none;
 }
 
+.hero__grid {
+  position: relative;
+  z-index: calc(var(--z-decor) + 2);
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(var(--space-5), 4vw, var(--space-7));
+  width: min(100%, 64rem);
+  margin-inline: auto;
+}
+
+.hero__stamp-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero__stamp {
+  width: clamp(16rem, 23vw, 21.5rem);
+  transform: rotate(2.2deg);
+}
+
 .book-cover__cancel {
   position: absolute;
-  right: clamp(2.5rem, 5.5vw, 5rem);
-  bottom: clamp(2.25rem, 4.5vw, 3.75rem);
-  z-index: calc(var(--z-decor) + 1);
-  width: clamp(5.5rem, 8.5vw, 7.25rem);
+  left: -3.15rem;
+  bottom: -1.75rem;
+  z-index: 9;
+  width: clamp(5.2rem, 7.4vw, 6.4rem);
   height: auto;
   color: var(--accent-cancel-ink);
-  opacity: 0.78;
-  transform: rotate(-11deg);
+  opacity: 0.84;
+  transform: rotate(-12deg);
   pointer-events: none;
 }
 
@@ -323,21 +346,21 @@
   z-index: calc(var(--z-decor) + 2);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  text-align: left;
   gap: var(--space-4);
-  max-width: 44rem;
+  max-width: 34rem;
 }
 
 .hero__title {
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 4.2vw, 3.55rem);
+  font-size: clamp(2rem, 3.65vw, 3.2rem);
   font-weight: var(--weight-regular);
   font-style: normal;
   line-height: 1.42;
   letter-spacing: var(--tracking-tight);
   color: var(--ink-on-kraft);
-  max-width: 19ch;
+  max-width: 15ch;
   padding-block: 0.08em;
   text-wrap: balance;
 }
@@ -346,17 +369,18 @@
   font-size: var(--text-body);
   line-height: var(--leading-body);
   color: var(--ink-on-kraft-secondary);
-  max-width: 46ch;
+  max-width: 40ch;
 }
 
 .hero__actions {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   padding-top: var(--space-1);
 }
 
 .book-cover__note {
   margin-top: var(--space-1);
+  margin-inline-start: var(--space-1);
   font-size: var(--text-heading);
   line-height: var(--leading-hand);
   color: var(--ink-on-kraft-muted);
@@ -394,6 +418,440 @@ html.has-motion [data-hero-item] {
   object-position: 50% 50%;
   pointer-events: none;
   will-change: transform;
+}
+
+/* Perforated cream postage-stamp frame housing the 3:4 Italia diorama */
+.italia-stamp {
+  position: relative;
+  filter: var(--filter-stamp-shadow);
+}
+
+.italia-stamp__sheet {
+  padding: 0.7rem;
+  background-color: var(--surface-stamp);
+  /* Symmetrical half-circle scallops on all 4 edges regardless of dimensions */
+  -webkit-mask-image:
+    radial-gradient(circle 4.5px at 50% 0, transparent 0 4px, var(--ink-primary) 4.5px),
+    radial-gradient(circle 4.5px at 50% 100%, transparent 0 4px, var(--ink-primary) 4.5px),
+    radial-gradient(circle 4.5px at 0 50%, transparent 0 4px, var(--ink-primary) 4.5px),
+    radial-gradient(circle 4.5px at 100% 50%, transparent 0 4px, var(--ink-primary) 4.5px);
+  -webkit-mask-size:
+    16px 100%,
+    16px 100%,
+    100% 16px,
+    100% 16px;
+  -webkit-mask-position:
+    top left,
+    bottom left,
+    top left,
+    top right;
+  -webkit-mask-repeat:
+    round no-repeat,
+    round no-repeat,
+    no-repeat round,
+    no-repeat round;
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 4.5px at 50% 0, transparent 0 4px, var(--ink-primary) 4.5px),
+    radial-gradient(circle 4.5px at 50% 100%, transparent 0 4px, var(--ink-primary) 4.5px),
+    radial-gradient(circle 4.5px at 0 50%, transparent 0 4px, var(--ink-primary) 4.5px),
+    radial-gradient(circle 4.5px at 100% 50%, transparent 0 4px, var(--ink-primary) 4.5px);
+  mask-size:
+    16px 100%,
+    16px 100%,
+    100% 16px,
+    100% 16px;
+  mask-position:
+    top left,
+    bottom left,
+    top left,
+    top right;
+  mask-repeat:
+    round no-repeat,
+    round no-repeat,
+    no-repeat round,
+    no-repeat round;
+  mask-composite: intersect;
+}
+
+.italia-stamp__frame {
+  padding: 0.3rem;
+  background-color: var(--surface-stamp);
+  border: 1px solid var(--border-stamp-inner);
+}
+
+/* stamp-italia diorama stack order & exact alignment coordinates */
+.diorama--italia {
+  --italia-px: 0;
+  --italia-py: 0;
+  --italia-p: 0;
+  aspect-ratio: 3 / 4;
+  height: auto;
+}
+
+.diorama--italia .diorama__layer--bg {
+  z-index: 1;
+  transform: scale(1.04) translate3d(
+    calc(var(--italia-px) * -4px),
+    calc(var(--italia-py) * -3px + var(--italia-p) * -10px),
+    0
+  );
+  animation: diorama-idle-bg 16s var(--ease-in-out) infinite alternate;
+}
+
+.diorama--italia .diorama__sky-svg {
+  z-index: 2;
+  transform: scale(1.03) translate3d(
+    calc(var(--italia-px) * -6px),
+    calc(var(--italia-py) * -4px + var(--italia-p) * -6px),
+    0
+  );
+}
+
+.diorama__cloud {
+  color: var(--diorama-cloud-fill);
+  animation: diorama-cloud-drift 18s var(--ease-in-out) infinite alternate;
+}
+
+.diorama__sun-rays {
+  color: var(--diorama-sun-ray);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: diorama-sun-spin 48s linear infinite;
+}
+
+.diorama__sun-core {
+  fill: var(--diorama-sun-fill);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: diorama-sun-pulse 6.5s var(--ease-in-out) infinite alternate;
+}
+
+.diorama__birds--italia {
+  color: var(--ink-secondary);
+  opacity: 0.65;
+  animation: diorama-birds-drift 20s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes diorama-cloud-drift {
+  from {
+    transform: translateX(-22px);
+  }
+  to {
+    transform: translateX(26px);
+  }
+}
+
+@keyframes diorama-sun-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes diorama-sun-pulse {
+  from {
+    transform: scale(0.97);
+    opacity: 0.92;
+  }
+  to {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes diorama-birds-drift {
+  from {
+    transform: translate(-18px, 6px);
+  }
+  to {
+    transform: translate(28px, -10px);
+  }
+}
+
+@keyframes diorama-idle-bg {
+  from {
+    translate: -1.5px -1px;
+  }
+  to {
+    translate: 1.5px 1px;
+  }
+}
+
+@keyframes diorama-idle-mid-left {
+  from {
+    translate: -2.5px 1.5px;
+  }
+  to {
+    translate: 3px -1.5px;
+  }
+}
+
+@keyframes diorama-idle-mid-right {
+  from {
+    translate: 2.5px -1px;
+  }
+  to {
+    translate: -3px 2px;
+  }
+}
+
+@keyframes diorama-idle-fore {
+  from {
+    translate: -4px 1.5px;
+  }
+  to {
+    translate: 4.5px -1.5px;
+  }
+}
+
+.diorama--italia .diorama__layer--colosseum {
+  z-index: 3;
+  transform: scale(1.04) translate3d(
+    calc(var(--italia-px) * -9px + var(--italia-p) * -16px),
+    calc(var(--italia-py) * -5px + var(--italia-p) * 14px),
+    0
+  );
+  animation: diorama-idle-mid-left 13s var(--ease-in-out) infinite alternate;
+}
+
+.diorama--italia .diorama__layer--campanile {
+  z-index: 4;
+  transform: scale(1.04) translate3d(
+    calc(var(--italia-px) * -12px + var(--italia-p) * 18px),
+    calc(var(--italia-py) * -7px + var(--italia-p) * 10px),
+    0
+  );
+  animation: diorama-idle-mid-right 14.5s var(--ease-in-out) infinite alternate;
+}
+
+.diorama--italia .diorama__layer--meadow {
+  z-index: 5;
+  transform: scale(1.04) translate3d(
+    calc(var(--italia-px) * -14px),
+    calc(14.9% + var(--italia-py) * -7px + var(--italia-p) * 20px),
+    0
+  );
+  animation: diorama-idle-mid-left 11.5s var(--ease-in-out) infinite alternate;
+}
+
+.diorama--italia .diorama__layer--foreground {
+  z-index: 6;
+  transform: scale(1.06) translate3d(
+    calc(var(--italia-px) * -18px),
+    calc(var(--italia-py) * -9px + var(--italia-p) * 30px),
+    0
+  );
+  animation: diorama-idle-fore 10s var(--ease-in-out) infinite alternate;
+}
+
+.diorama--italia .diorama__layer--branch-left {
+  z-index: 7;
+  transform-origin: 0% 21%;
+  transform: translate3d(
+    calc(var(--italia-px) * -20px + var(--italia-p) * -18px),
+    calc(var(--italia-py) * -9px + var(--italia-p) * -8px),
+    0
+  ) scale(1.05);
+  animation: diorama-branch-left 6.8s var(--ease-in-out) infinite alternate;
+}
+
+.diorama--italia .diorama__layer--branch-right {
+  z-index: 7;
+  transform-origin: 100% 35%;
+  transform: translate3d(
+    calc(var(--italia-px) * -20px + var(--italia-p) * 18px),
+    calc(var(--italia-py) * -9px + var(--italia-p) * -6px),
+    0
+  ) scale(1.05);
+  animation: diorama-branch-right 7.8s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes diorama-branch-left {
+  from {
+    rotate: -1.4deg;
+  }
+  to {
+    rotate: 1.7deg;
+  }
+}
+
+@keyframes diorama-branch-right {
+  from {
+    rotate: 1.5deg;
+  }
+  to {
+    rotate: -1.6deg;
+  }
+}
+
+/* Pause cover diorama ambient motion/parallax while the 3D flip is active */
+.diorama--italia.is-flipping .diorama__cloud,
+.diorama--italia.is-flipping .diorama__sun-rays,
+.diorama--italia.is-flipping .diorama__sun-core,
+.diorama--italia.is-flipping .diorama__birds--italia,
+.diorama--italia.is-flipping .diorama__layer {
+  animation-play-state: paused;
+}
+
+/* coastal Italy diorama (#recorrido Destinazione: Italia) */
+.diorama--costa {
+  --costa-px: 0;
+  --costa-py: 0;
+  --costa-p: 0;
+  aspect-ratio: 3 / 4;
+  height: auto;
+  background-color: var(--surface-sage);
+}
+
+.diorama--costa .diorama__layer--costa-bg {
+  z-index: 1;
+  transform: scale(1.05) translate3d(
+    calc(var(--costa-px) * -4px),
+    calc(var(--costa-py) * -3px + var(--costa-p) * -8px),
+    0
+  );
+  animation: diorama-idle-bg 17s var(--ease-in-out) infinite alternate;
+}
+
+.diorama--costa .diorama__costa-sky {
+  z-index: 2;
+  transform: scale(1.03) translate3d(
+    calc(var(--costa-px) * -6px),
+    calc(var(--costa-py) * -4px + var(--costa-p) * -5px),
+    0
+  );
+}
+
+.diorama__cloud--costa {
+  opacity: 0.85;
+  animation: diorama-cloud-drift 21s var(--ease-in-out) infinite alternate-reverse;
+}
+
+.diorama__birds--costa {
+  color: var(--ink-secondary);
+  opacity: 0.62;
+  animation: diorama-birds-drift 23s var(--ease-in-out) infinite alternate-reverse;
+}
+
+.diorama--costa .diorama__layer--costa-village {
+  z-index: 3;
+  transform: scale(1.04) translate3d(
+    calc(var(--costa-px) * -10px + var(--costa-p) * 10px),
+    calc(-6.5% + var(--costa-py) * -5px + var(--costa-p) * 10px),
+    0
+  );
+  animation: diorama-idle-mid-right 14s var(--ease-in-out) infinite alternate;
+}
+
+.diorama--costa .diorama__costa-water {
+  z-index: 4;
+  color: var(--diorama-cloud-fill);
+  opacity: 0.48;
+  transform: scale(1.04) translate3d(
+    calc(var(--costa-px) * -12px),
+    calc(var(--costa-py) * -6px + var(--costa-p) * 14px),
+    0
+  );
+}
+
+.diorama__wave--1 {
+  animation: diorama-wave-drift 8.5s var(--ease-in-out) infinite alternate;
+}
+
+.diorama__wave--2 {
+  animation: diorama-wave-drift 10.5s var(--ease-in-out) infinite alternate-reverse;
+}
+
+.diorama__wave--3 {
+  animation: diorama-wave-drift 7.5s var(--ease-in-out) infinite alternate;
+}
+
+.diorama__boat-ripple {
+  opacity: 0.4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: diorama-ripple-breathe 4.6s var(--ease-in-out) infinite;
+}
+
+@keyframes diorama-wave-drift {
+  from {
+    transform: translateX(-14px);
+    opacity: 0.35;
+  }
+  to {
+    transform: translateX(18px);
+    opacity: 0.72;
+  }
+}
+
+@keyframes diorama-ripple-breathe {
+  0%,
+  100% {
+    transform: scaleX(0.95);
+    opacity: 0.32;
+  }
+  50% {
+    transform: scaleX(1.08);
+    opacity: 0.62;
+  }
+}
+
+.diorama__costa-boat-wrap {
+  position: absolute;
+  left: 7%;
+  bottom: 5.5%;
+  z-index: 5;
+  width: 42%;
+  pointer-events: none;
+  transform: translate3d(
+    calc(var(--costa-px) * -16px + var(--costa-p) * -10px),
+    calc(var(--costa-py) * -8px + var(--costa-p) * 16px),
+    0
+  );
+  will-change: transform;
+}
+
+.diorama__costa-boat {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 82%;
+  animation: diorama-boat-bob 4.6s var(--ease-in-out) infinite;
+}
+
+@keyframes diorama-boat-bob {
+  0%,
+  100% {
+    transform: translate3d(-2px, 3px, 0) rotate(-1.6deg);
+  }
+  50% {
+    transform: translate3d(3px, -4px, 0) rotate(1.8deg);
+  }
+}
+
+.diorama--costa .diorama__layer--costa-branch-left {
+  z-index: 7;
+  transform-origin: 0% 10%;
+  transform: translate3d(
+    calc(var(--costa-px) * -20px + var(--costa-p) * -14px),
+    calc(var(--costa-py) * -9px + var(--costa-p) * -6px),
+    0
+  ) scale(1.04);
+  animation: diorama-branch-left 6.5s var(--ease-in-out) infinite alternate;
+}
+
+.diorama--costa .diorama__layer--costa-branch-right {
+  z-index: 7;
+  transform-origin: 100% 12%;
+  transform: translate3d(
+    calc(var(--costa-px) * -20px + var(--costa-p) * 14px),
+    calc(-2.4% + var(--costa-py) * -9px + var(--costa-p) * -5px),
+    0
+  ) scale(1.04);
+  animation: diorama-branch-right 7.6s var(--ease-in-out) infinite alternate;
 }
 
 /* Open Warm Parchment #esencia First Page (revealed directly underneath cover) */
@@ -1177,6 +1635,40 @@ html.has-motion [data-hero-item] {
   border-bottom: 1px solid var(--border-subtle);
 }
 
+.journey__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.62fr);
+  align-items: center;
+  gap: clamp(var(--space-6), 4.5vw, var(--space-8));
+}
+
+.journey__main {
+  min-width: 0;
+}
+
+.journey__main .section__header {
+  margin-bottom: var(--space-6);
+}
+
+.journey__poster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.journey__stamp {
+  width: min(100%, 20.5rem);
+  transform: rotate(-2deg);
+}
+
+.journey__poster-caption {
+  font-size: var(--text-body);
+  color: var(--ink-hand);
+  transform: rotate(-1.5deg);
+}
+
 .journey__route {
   display: flex;
   flex-direction: column;
@@ -1517,8 +2009,17 @@ html.has-motion [data-hero-item] {
   .essence__grid,
   .course-spread,
   .sede__grid,
+  .journey__layout,
   .contact-card {
     grid-template-columns: 1fr;
+  }
+
+  .journey__poster {
+    margin-top: var(--space-4);
+  }
+
+  .journey__stamp {
+    width: min(100%, 17.5rem);
   }
 
   .course-spread__aside {
@@ -1597,11 +2098,31 @@ html.has-motion [data-hero-item] {
     top: calc(var(--header-height) + var(--space-2));
   }
 
+  .hero__grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: var(--space-6);
+  }
+
+  .hero__copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .hero__stamp {
+    width: min(14.5rem, 68vw);
+    transform: rotate(-1.4deg);
+  }
+
   .book-cover__cancel {
-    right: var(--space-5);
-    bottom: var(--space-5);
+    left: -1.5rem;
+    bottom: -1.25rem;
     width: 4.5rem;
-    opacity: 0.52;
+    opacity: 0.72;
   }
 
   .book-cover {
@@ -1846,8 +2367,28 @@ html.has-motion [data-hero-item] {
 
   .diorama--sede .diorama__layer--balcony-bg,
   .diorama--sede .diorama__balcony-sky,
-  .diorama--sede .diorama__layer--balcony-village {
+  .diorama--sede .diorama__layer--balcony-village,
+  .diorama--italia .diorama__layer,
+  .diorama--costa .diorama__layer,
+  .diorama--costa .diorama__costa-boat-wrap {
     transform: none;
+  }
+
+  .diorama--italia .diorama__cloud,
+  .diorama--italia .diorama__sun-rays,
+  .diorama--italia .diorama__sun-core,
+  .diorama--italia .diorama__birds--italia,
+  .diorama--italia .diorama__layer,
+  .diorama--costa .diorama__cloud,
+  .diorama--costa .diorama__sun-rays,
+  .diorama--costa .diorama__sun-core,
+  .diorama--costa .diorama__birds--costa,
+  .diorama--costa .diorama__wave,
+  .diorama--costa .diorama__boat-ripple,
+  .diorama--costa .diorama__costa-boat,
+  .diorama--costa .diorama__layer {
+    animation: none;
+    translate: none;
   }
 
   html.has-motion [data-hero-item]:not(.is-revealed) {

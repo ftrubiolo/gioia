@@ -251,15 +251,28 @@ function initHeroEntrance(isReduced) {
 function initBookOpening(reducedMotionQuery, desktopQuery) {
   const track = document.querySelector('[data-book-track]');
   const spread = document.querySelector('[data-book-spread]');
+  const coverFront = document.querySelector('.book-cover__front');
+  const coverDiorama = document.querySelector('[data-diorama="italia-cover"]');
   if (!track) return () => {};
 
   const isPinnedMode = () => desktopQuery.matches && !reducedMotionQuery.matches;
+
+  const resetCoverDepth = () => {
+    if (!coverDiorama) return;
+    coverDiorama.style.setProperty('--italia-px', '0');
+    coverDiorama.style.setProperty('--italia-py', '0');
+  };
 
   const writeProgress = (bookProgress) => {
     const bp = clamp(bookProgress, 0, 1).toFixed(4);
     track.style.setProperty('--book-progress', bp);
     const isOpen = bookProgress >= 0.6;
+    const isFlipping = bookProgress > 0.04;
     track.classList.toggle('is-book-open', isOpen);
+    if (coverDiorama) {
+      coverDiorama.classList.toggle('is-flipping', isFlipping);
+      if (isFlipping) resetCoverDepth();
+    }
     if (spread && bookProgress >= 0.25) {
       spread.querySelectorAll('[data-reveal]').forEach((el) => {
         el.classList.add('is-revealed');
@@ -310,8 +323,15 @@ function initBookOpening(reducedMotionQuery, desktopQuery) {
     }
   };
 
+  const cleanupCoverPointer = bindPointerDepth(coverFront, coverDiorama, {
+    prefix: 'italia',
+    reducedMotionQuery,
+    desktopQuery,
+  });
+
   if (reducedMotionQuery.matches) {
     writeProgress(0);
+    cleanupCoverPointer();
     return () => {};
   }
 
@@ -346,6 +366,7 @@ function initBookOpening(reducedMotionQuery, desktopQuery) {
     if (typeof desktopQuery.removeEventListener === 'function') {
       desktopQuery.removeEventListener('change', onDesktopChange);
     }
+    cleanupCoverPointer();
     writeProgress(0);
   };
 }
@@ -510,6 +531,58 @@ function initJourneyRoute(reducedMotionQuery) {
   };
 }
 
+function initJourneyDiorama(reducedMotionQuery, desktopQuery) {
+  const journey = document.querySelector('#recorrido');
+  const diorama = document.querySelector('[data-diorama="costa-journey"]');
+  if (!journey || !diorama) return () => {};
+
+  const writeScroll = (progress) => {
+    diorama.style.setProperty('--costa-p', clamp(progress, 0, 1).toFixed(4));
+  };
+
+  let ticking = false;
+  const updateFromScroll = () => {
+    ticking = false;
+    if (reducedMotionQuery.matches) {
+      writeScroll(0);
+      return;
+    }
+    const rect = journey.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const progress = (vh - rect.top) / Math.max(1, vh + rect.height);
+    writeScroll(progress);
+  };
+
+  const onScrollOrResize = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(updateFromScroll);
+  };
+
+  const cleanupPointer = bindPointerDepth(diorama, diorama, {
+    prefix: 'costa',
+    reducedMotionQuery,
+    desktopQuery,
+  });
+
+  if (reducedMotionQuery.matches) {
+    writeScroll(0);
+    cleanupPointer();
+    return () => {};
+  }
+
+  updateFromScroll();
+  window.addEventListener('scroll', onScrollOrResize, { passive: true });
+  window.addEventListener('resize', onScrollOrResize, { passive: true });
+
+  return () => {
+    window.removeEventListener('scroll', onScrollOrResize);
+    window.removeEventListener('resize', onScrollOrResize);
+    cleanupPointer();
+    writeScroll(0);
+  };
+}
+
 export function initMotion() {
   const reducedMotionQuery = window.matchMedia(REDUCED_MOTION_MEDIA);
   const desktopQuery = window.matchMedia(DESKTOP_MEDIA);
@@ -525,6 +598,7 @@ export function initMotion() {
   const cleanupBook = initBookOpening(reducedMotionQuery, desktopQuery);
   const cleanupSede = initSedeDiorama(reducedMotionQuery, desktopQuery);
   const cleanupJourney = initJourneyRoute(reducedMotionQuery);
+  const cleanupJourneyDiorama = initJourneyDiorama(reducedMotionQuery, desktopQuery);
 
   const onMotionPreferenceChange = (event) => {
     if (event.matches) {
@@ -533,6 +607,7 @@ export function initMotion() {
       cleanupBook();
       cleanupSede();
       cleanupJourney();
+      cleanupJourneyDiorama();
     }
   };
 
